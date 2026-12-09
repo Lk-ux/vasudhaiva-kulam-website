@@ -8,24 +8,24 @@
 
 ## 1. Verified repository and deployment baseline
 
-Repository state inspected: \`main\` at \`1606ded99b973eafb7d75099094e3741b464b8c6\`.
+Repository state inspected: `main` at `1606ded99b973eafb7d75099094e3741b464b8c6`.
 
 - The commit has a successful Vercel deployment status. This verifies that Vercel is an active deployment integration; it does **not** identify the Vercel account owner, plan, billing settings, or eligibility for this organization's use.
-- \`astro.config.mjs\` sets \`site: "https://vasudhaiva-kulam.vercel.app"\`, but does not set an output mode or configure a deployment adapter.
-- \`package.json\` includes Astro and Tailwind, but no \`@astrojs/vercel\` adapter or other server adapter. The repository has no Astro API route or server-side form endpoint. The current project is configured as a static Astro site.
+- `astro.config.mjs` sets `site: "https://vasudhaiva-kulam.vercel.app"`, but does not set an output mode or configure a deployment adapter.
+- `package.json` includes Astro and Tailwind, but no `@astrojs/vercel` adapter or other server adapter. The repository has no Astro API route or server-side form endpoint. The current project is configured as a static Astro site.
 - The CI workflow runs lint, formatting, type checks, and a static website build. It does not deploy or test a form-processing service.
-- A repository code search on the default branch found exactly two active Formspree form actions: \`src/pages/join.astro\` and \`src/pages/contact.astro\`. This is a baseline finding, not permission to remove them before replacement testing.
-- \`src/pages/privacy.astro\` currently describes volunteer-interest data in general terms. It does not identify the actual form processor, the partnership form's data categories, or confirmed retention/deletion arrangements. Those details cannot be accurately rewritten until the processor and organizational handling are approved.
+- A repository code search on the default branch found exactly two active Formspree form actions: `src/pages/join.astro` and `src/pages/contact.astro`. This is a baseline finding, not permission to remove them before replacement testing.
+- `src/pages/privacy.astro` currently describes volunteer-interest data in general terms. It does not identify the actual form processor, the partnership form's data categories, or confirmed retention/deletion arrangements. Those details cannot be accurately rewritten until the processor and organizational handling are approved.
 
 ### Current public form fields
 
-The current \`/join/\` page submits Full Name, Email Address, repeated \`Interests\` values, and \`Reason to join\`.
+The current `/join/` page submits Full Name, Email Address, repeated `Interests` values, and `Reason to join`.
 
 The current institutional partnership form submits Organization Name, Contact Person, Corporate Email, and Partnership Type.
 
 Issue [#61](https://github.com/Lk-ux/vasudhaiva-kulam-website/issues/61) is open and defines a substantially expanded registration form. The replacement contract must include the complete schema that is present when that page is migrated. In particular:
 
-- Keep \`Reason to join\` separate from \`Skills and Experience\`.
+- Keep `Reason to join` separate from `Skills and Experience`.
 - Preserve every selected interest, including repeated/multi-select values.
 - Preserve the membership type as a single selection and the "Others" text value separately.
 - Do not collect Aadhaar unless the organization separately approves its necessity, purpose, legal/privacy basis, access controls, and retention/deletion safeguards. It is not part of the proposed default schema.
@@ -37,11 +37,11 @@ The comparison below is limited to candidates that could plausibly keep the Astr
 
 ### A. Google Apps Script Web App + restricted, organization-owned Google Sheet
 
-**Technical fit:** A web app can receive POST requests through \`doPost(e)\` and can execute as the deploying user. The deployment configuration supports anonymous access where the account and administrator policy permit it. The request event exposes both \`e.parameter\` and \`e.parameters\`; the latter provides arrays for repeated values, whereas the former returns only the first value. That distinction is essential for the interests checkboxes.
+**Technical fit:** A web app can receive POST requests through `doPost(e)` and can execute as the deploying user. The deployment configuration supports anonymous access where the account and administrator policy permit it. The request event exposes both `e.parameter` and `e.parameters`; the latter provides arrays for repeated values, whereas the former returns only the first value. That distinction is essential for the interests checkboxes.
 
-**Proposed data flow for a proof of concept:** Keep Astro static. Post both form types to one Apps Script endpoint with a server-validated \`formType\`. Write the validated submission to an access-restricted Sheet owned by an organizational account. Treat that Sheet as the intake queue. Send, at most, a minimal notification containing the submission reference and form type; do not copy the complete applicant record into email.
+**Proposed data flow for a proof of concept:** Keep Astro static. Post both form types to one Apps Script endpoint with a server-validated `formType`. Write the validated submission to an access-restricted Sheet owned by an organizational account. Treat that Sheet as the intake queue. Send, at most, a minimal notification containing the submission reference and form type; do not copy the complete applicant record into email.
 
-**Reliability and browser risk:** Apps Script Content Service serves returned content from a different, one-time \`script.googleusercontent.com\` URL. A normal browser \`fetch()\` flow must not be assumed to expose a readable response. Prototype the actual anonymous browser flow, redirects, response messaging, iframe behavior (if used), and accessible success/failure feedback before selecting this design. Do not put submission data in a redirect URL or weaken framing protections to make the flow work.
+**Reliability and browser risk:** Apps Script Content Service serves returned content from a different, one-time `script.googleusercontent.com` URL. A normal browser `fetch()` flow must not be assumed to expose a readable response. Prototype the actual anonymous browser flow, redirects, response messaging, iframe behavior (if used), and accessible success/failure feedback before selecting this design. Do not put submission data in a redirect URL or weaken framing protections to make the flow work.
 
 **Limits and cost:** The current Apps Script quotas page lists 100 email recipients/day for consumer accounts and 1,500/day for Google Workspace accounts, with a six-minute maximum script runtime per execution. Quotas are per user and can change without notice; quota exhaustion causes the script to fail. These are limits, not delivery guarantees. The repository does not establish that the organization owns an appropriate Google account, that anonymous deployment is permitted, or that its existing account/storage can be used without incremental cost.
 
@@ -77,7 +77,7 @@ The first experiment should be an organization-owned Apps Script Web App with a 
 
 Regardless of provider, the processing contract must:
 
-1. Accept a server-validated \`formType\` that distinguishes volunteer/member registration from institutional partnership enquiries.
+1. Accept a server-validated `formType` that distinguishes volunteer/member registration from institutional partnership enquiries.
 2. Use an explicit field allowlist, required-field checks, type and length limits, and allowed-value checks at the trusted processing boundary. Browser validation is not sufficient.
 3. Preserve repeated interest values as arrays. Do not use a request accessor that silently returns only the first value for a repeated key.
 4. Keep a stable submission/request ID and make retries idempotent under concurrent requests. Do not create duplicate registrations when a visitor retries after an ambiguous response.
@@ -115,7 +115,7 @@ Do not replace either live Formspree action until all applicable gates below hav
 
 1. Version the selected processor source and deployment/configuration instructions in the repository. Keep identifiers and credentials out of source control; use deployment properties for sensitive values.
 2. Deploy a staging/test endpoint owned by the organization and run the synthetic-data proof of concept above.
-3. Complete the full field-mapping review against the merged \`/join/\` schema from #61 and the current partnership form. Confirm that \`Reason to join\`, \`Skills and Experience\`, and every selected interest remain distinct.
+3. Complete the full field-mapping review against the merged `/join/` schema from #61 and the current partnership form. Confirm that `Reason to join`, `Skills and Experience`, and every selected interest remain distinct.
 4. Migrate both forms together to the same approved processing contract, retaining their existing field purposes and routes.
 5. Implement and manually verify accessible success, validation, server-processing, and network-failure states. Verify that failed attempts retain the form values where practical.
 6. Update the Privacy Policy and operational documentation only after the actual processor and data practices are confirmed. Coordinate the privacy work with #22 and architecture documentation with #33.
