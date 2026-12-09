@@ -28,7 +28,7 @@ A site-wide WCAG conformance claim requires complete evaluation of the declared 
 
 ## Repeatable test method
 
-For each audit, record the exact commit SHA and audit date before testing. Define the route and component scope; include generated routes, shared components, and relevant desktop/mobile states rather than selecting only one representative page.
+For each test session, note the commit SHA and date in the working issue or test notes so results can be tied to the code that was examined. Define the route and component scope; include generated routes, shared components, and relevant desktop/mobile states rather than selecting only one representative page. A test session or preliminary investigation does not automatically require a new repository report.
 
 Record the actual environment used:
 
@@ -70,13 +70,17 @@ Separate **confirmed findings** from suspected issues and untested areas. Do not
 
 ## Creating a dated snapshot
 
-Create one file for each audit run at:
+Create a repository snapshot only for a substantive, completed audit or a meaningful completed re-audit—not for every test session, partial investigation, CI run, or small follow-up. Preliminary observations and work-in-progress belong in the relevant GitHub issue or PR.
+
+Use:
 
 `docs/audits/accessibility/YYYY-MM-DD.md`
 
-Each snapshot should include the audit date, exact commit SHA, scope, methods/tools and versions, environment matrix, criterion-level coverage (including status and evidence or reason for non-applicability), findings, limitations, and retest results.
+Keep the snapshot concise and limited to information that provides durable historical value: the audit date and exact commit SHA, declared scope, methods/tools and versions, actual environment, a criterion-coverage summary with outcomes at that time, confirmed findings, limitations, and links to the issues that track remediation.
 
-Treat a dated snapshot as a historical record. Do not rewrite an old snapshot merely because an issue later closes or the website changes. Perform a new audit and create a new dated snapshot. If a genuine factual error is found, add a clearly labelled correction/addendum that preserves the original record and explains the correction.
+Do not commit raw scanner dumps, verbose logs, generated reports, full-page recordings, or other bulky/ephemeral test output. Keep automated output in the corresponding CI run/logs/artifacts; link to the run or a specific artifact when it is useful. Keep detailed actionable reproduction steps and current ownership/status in the relevant GitHub issue or PR rather than duplicating them in the snapshot. Add screenshots or other supporting evidence to the repository only when a small, stable item is necessary to understand a finding and cannot be referenced elsewhere.
+
+Treat a dated snapshot as a historical summary of what was evaluated on that revision. Do not rewrite it as issues close or the site changes, and do not use it as a live progress tracker. Create another snapshot only after a substantive audit/re-audit is completed. If a genuine factual error is found, add a clearly labelled correction/addendum that preserves the original record and explains the correction.
 
 Do not maintain a separate manually updated list of live bug statuses in Markdown. Link to GitHub issues for current status.
 
