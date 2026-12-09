@@ -37,7 +37,7 @@ The comparison below is limited to candidates that could plausibly keep the Astr
 
 ### A. Google Apps Script Web App + restricted, organization-owned Google Sheet
 
-**Technical fit:** A web app can receive POST requests through `doPost(e)` and can execute as the deploying user. The deployment configuration supports anonymous access where the account and administrator policy permit it. The request event exposes both `e.parameter` and `e.parameters`; the latter provides arrays for repeated values, whereas the former returns only the first value. That distinction is essential for the interests checkboxes.
+**Technical fit:** A web app can receive POST requests through `doPost(e)` and can execute as the deploying user. The deployment configuration supports anonymous access where the account and administrator policy permit it. The request event exposes both `e.parameter` and `e.parameters`; the latter provides arrays for repeated values, whereas the former returns only the first value. That distinction is essential for the interests checkboxes. See the official [request parameter documentation](https://developers.google.com/apps-script/guides/web#request_parameters).
 
 **Proposed data flow for a proof of concept:** Keep Astro static. Post both form types to one Apps Script endpoint with a server-validated `formType`. Write the validated submission to an access-restricted Sheet owned by an organizational account. Treat that Sheet as the intake queue. Send, at most, a minimal notification containing the submission reference and form type; do not copy the complete applicant record into email.
 
@@ -137,5 +137,5 @@ Until those checks pass, keep the existing live submission paths intact. The nex
 - [Vercel Hobby plan](https://vercel.com/docs/plans/hobby) — included Hobby resources and non-commercial-use restriction.
 - [Vercel Terms of Service](https://vercel.com/legal/terms) — Hobby plan use is limited to personal or non-commercial use.
 - [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/) — Free/paid limits and spending-limit behavior.
-- [Cloudflare D1 pricing](https://www.cloudflare.com/plans/) — current Free allowances and paid row/storage rates.
+- [Cloudflare D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) — current Free allowances and paid row/storage rates.
 - [Astro Vercel adapter](https://docs.astro.build/en/guides/integrations-guide/vercel/) — capabilities required if the Vercel Functions fallback is selected.
