@@ -23,7 +23,7 @@ The current `/join/` page submits Full Name, Email Address, repeated `Interests`
 
 The current institutional partnership form submits Organization Name, Contact Person, Corporate Email, and Partnership Type.
 
-Issue [#61](https://github.com/Lk-ux/vasudhaiva-kulam-website/issues/61) is open and defines a substantially expanded registration form. The replacement contract must include the complete schema that is present when that page is migrated. In particular:
+Issue [#61](https://github.com/Lk-ux/vasudhaiva-kulam-website/issues/61) is open and defines a substantially expanded registration form. The replacement contract must include every field that is actually present when that page is migrated: Full Name, Email Address, Father's / Mother's Name, Date of Birth, Gender, Address, City, State, PIN Code, Phone Number, Occupation / Profession, Membership Type, all Areas of Interest, the separate Others value, Skills and Experience, Reason to join, and the declaration confirmation. Any additional online signature/acknowledgement field must remain out of scope until the organization approves it. In particular:
 
 - Keep `Reason to join` separate from `Skills and Experience`.
 - Preserve every selected interest, including repeated/multi-select values.
