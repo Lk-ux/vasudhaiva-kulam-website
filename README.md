@@ -68,16 +68,16 @@ by default.
 
 ## Available commands
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the local Astro development server. |
-| `npm run build` | Build the production site into `dist/`. |
-| `npm run preview` | Preview the production build locally. |
-| `npm run lint` | Run ESLint on the application and configuration files. |
-| `npm run format` | Format project files with Prettier. |
-| `npm run format:check` | Check formatting for changed files. |
-| `npm run typecheck` | Run `astro check`. |
-| `npm run check` | Run linting, formatting checks, and type-checking. |
+| Command                | Description                                            |
+| ---------------------- | ------------------------------------------------------ |
+| `npm run dev`          | Start the local Astro development server.              |
+| `npm run build`        | Build the production site into `dist/`.                |
+| `npm run preview`      | Preview the production build locally.                  |
+| `npm run lint`         | Run ESLint on the application and configuration files. |
+| `npm run format`       | Format project files with Prettier.                    |
+| `npm run format:check` | Check formatting for changed files.                    |
+| `npm run typecheck`    | Run `astro check`.                                     |
+| `npm run check`        | Run linting, formatting checks, and type-checking.     |
 
 Before submitting a change, run:
 
@@ -127,4 +127,3 @@ are welcome. For a contribution:
 1. Create a branch for your change.
 2. Make the change and run `npm run check` and `npm run build`.
 3. Open a pull request with a clear summary of the change.
-
