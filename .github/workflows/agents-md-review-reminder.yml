@@ -1,0 +1,68 @@
+name: AGENTS.md review reminder
+
+on:
+  schedule:
+    - cron: "15 9 15 1,4,7,10 *"
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: agents-md-review-reminder
+  cancel-in-progress: false
+
+jobs:
+  create-reminder:
+    name: Create quarterly review issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create issue if one is not already open
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const title = 'Periodic review: AGENTS.md';
+            const query = [
+              `repo:${context.repo.owner}/${context.repo.repo}`,
+              'is:issue',
+              'is:open',
+              'in:title',
+              `"${title}"`,
+            ].join(' ');
+
+            const { data } = await github.rest.search.issuesAndPullRequests({ q: query });
+            const existing = data.items.find((issue) => issue.title === title);
+
+            if (existing) {
+              core.info(`Skipping: ${existing.html_url} is already open.`);
+              return;
+            }
+
+            const body = [
+              'This issue is created automatically every quarter. Review the guidance and record the outcome below.',
+              '',
+              '## Review checklist',
+              '',
+              '- [ ] Read the current root `AGENTS.md` and any relevant nested `AGENTS.md` files.',
+              '- [ ] Confirm instructions still match the repository structure and ownership boundaries.',
+              '- [ ] Verify documented commands, package manager, runtimes, tools, and CI workflows are current.',
+              '- [ ] Check for stale links, obsolete requirements, contradictions, duplication, and vague instructions.',
+              '- [ ] Reassess security, authorization, sensitive workflows, and approval boundaries against the current codebase.',
+              '- [ ] Keep the guidance concise; place subsystem-specific rules in the appropriate nested file.',
+              '- [ ] Record findings. Make any necessary edits in a separate pull request, or note that no changes are needed.',
+              '',
+              '## Review outcome',
+              '',
+              '<!-- Summarize what was checked, what changed (link PRs), or why no update was needed. -->',
+            ].join('\n');
+
+            const { data: issue } = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+              labels: ['documentation'],
+            });
+
+            core.info(`Created ${issue.html_url}`);
