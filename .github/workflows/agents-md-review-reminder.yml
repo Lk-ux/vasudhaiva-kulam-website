@@ -55,7 +55,7 @@ jobs:
               '## Review outcome',
               '',
               '<!-- Summarize what was checked, what changed (link PRs), or why no update was needed. -->',
-            ].join('\\n');
+            ].join('\n');
 
             const { data: issue } = await github.rest.issues.create({
               owner: context.repo.owner,
