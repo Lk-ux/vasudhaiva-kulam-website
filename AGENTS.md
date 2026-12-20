@@ -120,7 +120,7 @@ Before requesting additional approval, state the exact target, proposed action, 
 2. Re-read the relevant requirements and current project state after interruptions, context changes, or major milestones.
 3. Re-validate assumptions that may have changed, including branch heads, external API state, generated files, dependency versions, and environment availability.
 4. Use checkpoints before risky transitions. Keep each stage small enough to inspect and recover.
-6. If the available session, context, time, tools, or resources are insufficient, stop at a safe checkpoint and report what remains. Do not pretend to work in the background or promise future completion unless a real background-task facility has been explicitly started.
+5. If the available session, context, time, tools, or resources are insufficient, stop at a safe checkpoint and report what remains. Do not pretend to work in the background or promise future completion unless a real background-task facility has been explicitly started.
 
 ## 11. Research and technical uncertainty
 
