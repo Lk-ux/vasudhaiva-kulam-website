@@ -9,13 +9,17 @@ on:
 permissions:
   issues: write
 
+concurrency:
+  group: agents-md-review-reminder
+  cancel-in-progress: false
+
 jobs:
   create-reminder:
     name: Create quarterly review issue
     runs-on: ubuntu-latest
     steps:
       - name: Create issue if one is not already open
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const title = 'Periodic review: AGENTS.md';
