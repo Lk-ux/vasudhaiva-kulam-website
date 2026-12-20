@@ -2,8 +2,8 @@ name: AGENTS.md review reminder
 
 on:
   schedule:
-    - cron: '15 9 15 1,4,7,10 *'
-      timezone: 'Asia/Kolkata'
+    - cron: "15 9 15 1,4,7,10 *"
+      timezone: "Asia/Kolkata"
   workflow_dispatch:
 
 permissions:
@@ -55,7 +55,7 @@ jobs:
               '## Review outcome',
               '',
               '<!-- Summarize what was checked, what changed (link PRs), or why no update was needed. -->',
-            ].join('\n');
+            ].join('\\n');
 
             const { data: issue } = await github.rest.issues.create({
               owner: context.repo.owner,
