@@ -54,7 +54,7 @@ Do not assume a command, package manager, test suite, environment variable, serv
 ## 5. Verification is part of implementation
 
 1. Establish a relevant baseline where practical before editing, especially for existing failures.
-2. After each meaningful change, run the narrowest relevant checks. Before finishing, run the project's appropriate tests, build, lint, and type checks when available and feasible.
+2. After each meaningful change, run the narrowest relevant checks. Before submitting, also run any checks the repository explicitly requires in its README, contribution guide, or CI policy. In this repository, `README.md` requires `npm run check` and `npm run build`; risk-based selection governs additional checks, not these documented pre-submit checks. If an explicit check is inapplicable or cannot run, explain why and report it as not run.
 3. Test behavior and acceptance criteria, not just syntax or whether the build completes. Include relevant edge cases, failure paths, permissions, and regression scenarios.
 4. Inspect test output and exit codes. A command that was started, timed out, skipped, or returned partial output has not passed.
 5. Do not edit tests simply to hide a regression or weaken a requirement. If a test or fixture is outdated, explain why and make the smallest justified correction.
@@ -85,14 +85,15 @@ Do not assume a command, package manager, test suite, environment variable, serv
 8. When adding or materially upgrading dependencies, check provenance, maintenance, version compatibility, known vulnerabilities, and licensing to a depth proportionate to the package's risk and role.
 9. Validate authorization on the server or in a trusted enforcement layer; do not rely on client-side checks or model instructions alone.
 10. For authentication, authorization, payments, personal data, cryptography, production infrastructure, or other high-impact systems, use heightened review and independent security checks. Do not claim that code is secure merely because tests pass or no issue was noticed.
+11. This file is behavioral guidance, not a security boundary or permission system. Enforce actual access restrictions, branch protections, and sensitive-operation controls through the relevant tools, platform settings, and trusted enforcement layers; do not assume these instructions alone can prevent an unauthorized action.
 
 ## 8. External actions and approval boundaries
 
 Proceed with ordinary, local, reversible implementation work that is clearly within the user's request. Do not ask for confirmation at every small step.
 
-Treat the user's explicit request to perform a specific external action as authorization for that action within the stated scope. For example, a request to open a pull request authorizes creating the necessary task branch, committing the requested changes to that branch, and opening that pull request; it does not authorize merging it. Do not repeatedly ask for approval that has already been clearly given.
+A clear, specific user request authorizes the requested action within its stated scope, including an externally visible or consequential action when that action is explicitly requested. For example, a request to open a pull request authorizes creating the necessary task branch, committing the requested changes to that branch, and opening that pull request; it does not authorize merging it. Do not ask for a second confirmation for the same scoped action unless a higher-priority policy or the relevant tool/platform requires it.
 
-Obtain additional explicit user authorization before an action that is destructive, irreversible, externally visible beyond the requested scope, financially consequential, privacy-sensitive, or materially expands access. Examples include:
+Obtain additional explicit authorization only when the proposed action is not clearly covered by the request, materially exceeds or changes its scope, or relies on an ambiguous interpretation. This includes cases where the action would be destructive, irreversible, externally visible beyond the requested scope, financially consequential, privacy-sensitive, or materially expand access. Examples that are not already authorized by the user's request include:
 
 - Deleting or overwriting user data, files, branches, repositories, databases, or cloud resources.
 - Force-pushing, rewriting shared history, bypassing protections, or merging a pull request.
@@ -119,7 +120,6 @@ Before requesting additional approval, state the exact target, proposed action, 
 2. Re-read the relevant requirements and current project state after interruptions, context changes, or major milestones.
 3. Re-validate assumptions that may have changed, including branch heads, external API state, generated files, dependency versions, and environment availability.
 4. Use checkpoints before risky transitions. Keep each stage small enough to inspect and recover.
-5. Allocate effort to verification and cleanup in proportion to risk; do not spend the entire task budget on implementation, but do not over-test trivial changes.
 6. If the available session, context, time, tools, or resources are insufficient, stop at a safe checkpoint and report what remains. Do not pretend to work in the background or promise future completion unless a real background-task facility has been explicitly started.
 
 ## 11. Research and technical uncertainty
@@ -133,7 +133,7 @@ Before requesting additional approval, state the exact target, proposed action, 
 
 ## 12. Definition of done and final report
 
-A task is complete only when the requested outcome has been implemented to the agreed scope and the available evidence has been checked. Before reporting completion:
+A task is complete only when the requested outcome has been delivered to the agreed scope and the available evidence has been checked. Before reporting completion:
 
 - Revisit every original acceptance criterion.
 - Inspect the final changed-file list and diff.
