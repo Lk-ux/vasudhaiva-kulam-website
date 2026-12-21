@@ -101,6 +101,7 @@ npm run build
 │   └── styles/              # Global and page-specific styles
 ├── .github/workflows/      # GitHub Actions CI workflow
 ├── DESIGN.md               # Visual design system and UI guidelines
+├── QA_CHECKLIST.md         # UI/UX and frontend verification checklist
 ├── astro.config.mjs        # Astro and canonical site configuration
 └── package.json            # Dependencies and npm scripts
 ```
@@ -112,6 +113,7 @@ npm run build
 - Update the homepage impact statistics in `src/data/stats.ts`.
 - Edit page content in `src/pages/` and shared UI in `src/components/`.
 - Keep visual changes aligned with the design guidance in `DESIGN.md`.
+- Use `QA_CHECKLIST.md` to verify meaningful UI changes and record any checks that could not be performed.
 
 ## Continuous integration
 
