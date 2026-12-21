@@ -1,6 +1,6 @@
 # UI/UX and Frontend QA Checklist
 
-Use this checklist when creating or materially changing user-facing pages, components, forms, navigation, or visual styling. Tailor it to the change: mark items as not applicable when they genuinely do not apply, and record checks that could not be performed.
+Use this checklist when creating or materially changing user-facing pages, components, forms, navigation, or visual styling. Scale verification to the change's scope and risk. Complete responsive and interaction checks relevant to the affected layouts, controls, and flows. Substantial or breakpoint-sensitive UI changes should cover representative mobile, tablet, desktop, and relevant intermediate widths; content-only or isolated changes need only the viewport(s) required to validate the changed behaviour. Mark genuinely inapplicable checks as not applicable, and record checks that could not be performed.
 
 Read [DESIGN.md](./DESIGN.md) for the organisation's visual language and [AGENTS.md](./AGENTS.md) for the repository-wide engineering workflow.
 
@@ -23,10 +23,10 @@ Read [DESIGN.md](./DESIGN.md) for the organisation's visual language and [AGENTS
 
 ## 3. Responsive behaviour
 
-- [ ] The changed experience works at a representative mobile width.
-- [ ] The changed experience works at a representative tablet width.
-- [ ] The changed experience works at a desktop width.
-- [ ] At least one intermediate width has been checked where layout changes could cause issues.
+- [ ] Relevant mobile layout and flow checks pass (where affected).
+- [ ] Relevant tablet layout and flow checks pass (where affected).
+- [ ] Relevant desktop layout and flow checks pass (where affected).
+- [ ] Relevant intermediate or breakpoint-adjacent widths have been checked where layout behaviour could be affected.
 - [ ] No horizontal overflow, overlapping, clipped text, or inaccessible off-screen controls remain.
 - [ ] Navigation, grids, forms, images, and buttons reflow appropriately.
 - [ ] Touch targets are comfortable to use on touch devices.
