@@ -1,13 +1,35 @@
 ---
 import Navigation from "../components/Navigation.astro";
+import socialImageAsset from "../assets/us.jpeg";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
 interface Props {
-  title?: string;
+  title: string;
+  description: string;
 }
 
-const { title = "Vasudhaiva Kulam NGO" } = Astro.props;
+const { title, description } = Astro.props;
+const siteUrl = Astro.site;
+const canonicalUrl = siteUrl
+  ? new URL(Astro.url.pathname, siteUrl).href
+  : undefined;
+const socialImage = siteUrl
+  ? new URL(socialImageAsset.src, siteUrl).href
+  : undefined;
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Vasudhaiva Kulam",
+  legalName: "Vasudhaiva Kulam Trust",
+  ...(siteUrl ? { url: new URL("/", siteUrl).href } : {}),
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "Trust registration number",
+    value: "09429/20",
+  },
+};
 ---
 
 <!doctype html>
@@ -16,6 +38,37 @@ const { title = "Vasudhaiva Kulam NGO" } = Astro.props;
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vasudhaiva Kulam Trust" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:locale" content="en_IN" />
+    {
+      socialImage && (
+        <>
+          <meta property="og:image" content={socialImage} />
+          <meta property="og:image:type" content="image/jpeg" />
+          <meta property="og:image:alt" content="Vasudhaiva Kulam team" />
+        </>
+      )
+    }
+
+    <meta
+      name="twitter:card"
+      content={socialImage ? "summary_large_image" : "summary"}
+    />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(organizationSchema)}
+    />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
