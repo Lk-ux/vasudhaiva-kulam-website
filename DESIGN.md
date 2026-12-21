@@ -116,7 +116,7 @@ The typography system is dual-purpose, optimized for both Latin and Devanagari s
 - **Bilingual Balance:** Devanagari script requires more vertical space than Latin; therefore, a minimum `line-height` of 1.6 is enforced for all body text to prevent vowel markers (matras) from clashing.
 - **Poppins:** Used for headlines and "Donate" buttons for its friendly geometric curves and excellent Devanagari rendering.
 - **Inter:** Used for functional UI elements and long-form body text due to its high legibility and neutral tone.
-- **Hierarchy:** Use Navy Blue for headlines to establish authority, and Saffron for sub-headings to maintain warmth.
+- **Hierarchy:** Use Indigo Blue (#4b53bc) for selected headlines to establish authority, and Saffron for sub-headings to maintain warmth.
 
 ## Layout & Spacing
 
@@ -131,8 +131,8 @@ The design system utilizes a **12-column fluid grid** for desktop and a **4-colu
 
 This design system uses a **Tonal Layering** approach combined with subtle **Ambient Shadows**.
 
-- **Surface:** All primary containers use the white background.
-- **Elevation 1 (Cards):** Used for impact stories and pillar cards. A very soft, diffused Navy Blue tint shadow (`rgba(0, 0, 128, 0.05)`) with a 12px blur radius and 4px vertical offset.
+- **Surface:** Use the near-white background/surface token (#f9f9f9) for page backgrounds. Use the white surface-container-lowest token (#ffffff) for the lowest container surface; use the other surface-container tokens for additional tonal layers where needed.
+- **Elevation 1 (Cards):** Used for impact stories and pillar cards. A very soft, diffused deep-navy tint shadow (`rgba(0, 0, 128, 0.05)`) with a 12px blur radius and 4px vertical offset.
 - **Elevation 2 (Interactive):** Use a restrained elevation change for interactive emphasis where it improves feedback; do not make every control appear elevated.
 - **Outlines:** Prefer subtle borders in a light neutral to define sections without adding visual weight.
 - **Glassmorphism:** The glass-card utility exists for selective use. Apply it only when it improves layering and preserves text contrast; do not make glass effects the default for cards or content sections.
@@ -148,12 +148,11 @@ The shape language is **Rounded (0.5rem)**, striking a balance between the serio
 ## Components
 
 - **Donate Button (दान करें):** The high-visibility primary action. Use the saffron primary-container token (#FF9933) with the paired on-primary-container text token (#693800) for legibility. Keep the action prominent without making it visually compete with every other element.
-- **Pillar Cards:** Three-column cards representing the NGO's core missions. Each card includes a top-weighted authentic image, a Title in Navy Blue, and a short bilingual description.
-- **Impact Counters:** Large-scale numbers in Deep Green (#056e00) to represent transparency and results. Accompanied by a label in Navy Blue.
+- **Pillar Cards:** Three-column cards representing the NGO's core missions. Each card includes a top-weighted authentic image, a Title in Indigo Blue, and a short bilingual description.
+- **Impact Counters:** Large-scale numbers in Deep Green (#056e00) to represent transparency and results. Accompanied by a label in Indigo Blue.
 - **Bilingual Toggle:** A clean, pill-shaped switch in the navigation bar allowing users to jump between Hindi and English seamlessly.
 - **Social Proof / Testimonials:** Use a "Quote Card" style with a small circular avatar of the community member, using the Deep Green as a left-border accent to denote growth and positivity.
 - **Input Fields:** Minimalist design with a Tertiary (#4b53bc) bottom border that transitions to a Saffron focus state.
-
 
 ## Visual hierarchy and content density
 
