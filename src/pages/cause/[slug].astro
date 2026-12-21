@@ -14,7 +14,10 @@ const { cause } = Astro.props;
 const siteName = "Vasudhaiva Kulam";
 ---
 
-<BaseLayout title="Home - Vasudhaiva Kulam">
+<BaseLayout
+  title={cause.name + " | Causes | Vasudhaiva Kulam Trust"}
+  description={cause.summary}
+>
   <main class="cause-page">
     <section class="hero">
       <div
