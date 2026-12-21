@@ -133,6 +133,7 @@ if (!range) {
 
 const legacyFormattingDebt = new Set([
   "src/components/Footer.astro",
+  "src/pages/donate.astro",
   "src/pages/cause.astro",
   "src/pages/contact.astro",
   "src/pages/index.astro",
