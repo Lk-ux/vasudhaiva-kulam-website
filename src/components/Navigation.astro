@@ -43,9 +43,7 @@ const isActive = (href: string) => {
   class="hidden md:flex bg-surface dark:bg-surface-container-lowest text-primary dark:text-primary-fixed font-sans text-body-md top-0 sticky z-50 border-b border-outline-variant shadow-sm transition-all duration-300"
   id="topNav"
 >
-  <div
-    class="flex justify-between items-center h-20 px-gutter w-full max-w-container-max mx-auto"
-  >
+  <div class="flex justify-between items-center h-20 px-gutter w-full max-w-container-max mx-auto">
     <!-- Brand -->
     <div class="flex items-center gap-3">
       <a href="/" class="flex items-center">
@@ -56,31 +54,27 @@ const isActive = (href: string) => {
 
     <!-- Links -->
     <ul class="flex items-center gap-8">
-      {
-        navLinks.map((link) => (
-          <li>
-            <a
-              href={base + link.href}
-              class:list={[
-                "transition-all block duration-150 hover:scale-95",
-                isActive(link.href)
-                  ? "text-primary font-bold border-b-2 border-primary pb-1"
-                  : "text-on-surface-variant hover:text-primary hover:text-primary-container",
-              ]}
-            >
-              {link.desktopLabel}
-            </a>
-          </li>
-        ))
-      }
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={base + link.href}
+            class:list={[
+              "transition-all block duration-150 hover:scale-95",
+              isActive(link.href)
+                ? "text-primary font-bold border-b-2 border-primary pb-1"
+                : "text-on-surface-variant hover:text-primary hover:text-primary-container",
+            ]}
+          >
+            {link.desktopLabel}
+          </a>
+        </li>
+      ))}
     </ul>
 
     <!-- Actions -->
     <div class="flex items-center gap-4">
       <a href="/donate">
-        <button
-          class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold shadow hover:shadow-lg hover:-translate-y-0.5 transition-all"
-        >
+        <button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold shadow hover:shadow-lg hover:-translate-y-0.5 transition-all">
           Donate
         </button>
       </a>
@@ -91,80 +85,85 @@ const isActive = (href: string) => {
 <!-- Navigation Drawer (Mobile) -->
 <div class="md:hidden">
   <!-- Mobile Header to trigger drawer -->
-  <header
-    class="flex items-center justify-between p-4 bg-surface sticky top-0 z-40 border-b border-outline-variant shadow-sm"
-  >
+  <header class="flex items-center justify-between p-4 bg-surface sticky top-0 z-40 border-b border-outline-variant shadow-sm">
     <a href="/" class="flex items-center">
       <img src={logo.src} alt="logo" class="h-10" />
-      <img src={name.src} alt="Vasudhaiva Kulam" class="h-10" /></a
+      <img src={name.src} alt="Vasudhaiva Kulam" class="h-10" />
+    </a>
+    <button
+      class="p-2 text-on-surface"
+      id="menuBtn"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="navDrawer"
     >
-    <button class="p-2 text-on-surface" id="menuBtn">
       <span class="material-symbols-outlined">menu</span>
     </button>
   </header>
 
   <!-- Drawer Overlay -->
   <div
-    class="fixed inset-0 bg-on-background/50 z-50 hidden transition-opacity opacity-0"
+    class="fixed inset-0 bg-on-background/50 z-50 hidden opacity-0 pointer-events-none transition-opacity duration-300"
     id="drawerOverlay"
-  >
-  </div>
+    aria-hidden="true"
+  ></div>
 
   <!-- Drawer Content -->
   <nav
     class="bg-surface dark:bg-surface-container-high text-primary font-sans text-body-lg h-full w-80 shadow-xl fixed inset-y-0 left-0 z-[60] flex flex-col p-6 transform -translate-x-full transition-transform duration-300"
     id="navDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    inert
   >
+    <h2 id="drawerTitle" class="sr-only">
+      Mobile navigation
+    </h2>
     <!-- Header -->
-    <div
-      class="flex items-center justify-between mb-8 pb-4 border-b border-outline-variant"
-    >
+    <div class="flex items-center justify-between mb-8 pb-4 border-b border-outline-variant">
       <div>
         <img src={logo.src} alt="logo" class="h-10" />
         <img src={name.src} alt="Vasudhaiva Kulam" class="h-10" />
         <p class="text-sm text-on-surface-variant">Global Kinship</p>
       </div>
-      <button class="p-2 text-on-surface-variant" id="closeDrawer">
+      <button
+        class="p-2 text-on-surface-variant"
+        id="closeDrawer"
+        aria-label="Close navigation menu"
+      >
         <span class="material-symbols-outlined">close</span>
       </button>
     </div>
 
     <!-- Tabs -->
     <ul class="flex flex-col gap-2 flex-grow">
-      {
-        navLinks.map((link) => (
-          <li>
-            <a
-              href={base + link.href}
-              class:list={[
-                "flex items-center gap-4 p-3 rounded-lg transition-all",
-                isActive(link.href)
-                  ? "bg-primary-container text-on-primary-container font-bold scale-98"
-                  : "text-on-surface-variant hover:bg-surface-container-low hover:bg-primary-fixed-dim",
-              ]}
-            >
-              <span class="material-symbols-outlined">{link.icon}</span>
-              {link.mobileLabel}
-            </a>
-          </li>
-        ))
-      }
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={base + link.href}
+            class:list={[
+              "flex items-center gap-4 p-3 rounded-lg transition-all",
+              isActive(link.href)
+                ? "bg-primary-container text-on-primary-container font-bold scale-98"
+                : "text-on-surface-variant hover:bg-surface-container-low hover:bg-primary-fixed-dim",
+            ]}
+          >
+            <span class="material-symbols-outlined">{link.icon}</span>
+            {link.mobileLabel}
+          </a>
+        </li>
+      ))}
     </ul>
 
     <!-- Footer / CTA -->
-    <div
-      class="mt-auto border-t border-outline-variant pt-4 flex flex-col gap-4"
-    >
-      <button
-        class="flex items-center justify-center gap-2 p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors"
-      >
+    <div class="mt-auto border-t border-outline-variant pt-4 flex flex-col gap-4">
+      <button class="flex items-center justify-center gap-2 p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors">
         <span class="material-symbols-outlined text-sm">language</span>
         <span>Hindi Toggle</span>
       </button>
       <a href="/donate">
-        <button
-          class="bg-primary-container text-on-primary-container w-full py-3 rounded-full font-bold text-center shadow"
-        >
+        <button class="bg-primary-container text-on-primary-container w-full py-3 rounded-full font-bold text-center shadow">
           Donate Now
         </button>
       </a>
@@ -175,41 +174,137 @@ const isActive = (href: string) => {
 <script>
   // Drawer Logic
   const menuBtn = document.getElementById("menuBtn");
-  const closeDrawer = document.getElementById("closeDrawer");
+  const closeDrawerBtn = document.getElementById("closeDrawer");
   const navDrawer = document.getElementById("navDrawer");
   const drawerOverlay = document.getElementById("drawerOverlay");
+  const mobileHeader = menuBtn?.closest("header") as HTMLElement | null;
+  const originalHeaderInert = mobileHeader?.inert ?? false;
+  const mobileDrawerContainer = navDrawer?.parentElement;
+  const backgroundElements = Array.from(document.body.children).filter(
+    (element) => element !== mobileDrawerContainer,
+  ) as HTMLElement[];
+  const originalBackgroundInert = new Map<HTMLElement, boolean>();
 
-  function toggleDrawer() {
-    // Early exit if the primary element doesn't exist
-    if (!navDrawer) return;
+  for (const element of backgroundElements) {
+    originalBackgroundInert.set(element, element.inert);
+  }
 
-    const isClosed = navDrawer.classList.contains("-translate-x-full");
+  const originalBodyOverflow = document.body.style.overflow;
+  let isDrawerOpen = false;
+  let overlayHideTimeout: number | undefined;
+  let overlayOpenFrame: number | undefined;
 
-    if (isClosed) {
-      // Open drawer
-      if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
-      navDrawer.classList.remove("-translate-x-full");
+  function clearOverlayTransitions() {
+    if (overlayHideTimeout !== undefined) {
+      window.clearTimeout(overlayHideTimeout);
+      overlayHideTimeout = undefined;
+    }
 
-      if (drawerOverlay) {
-        drawerOverlay.classList.remove("hidden");
-        // Slight delay to allow display: block to apply before opacity transition
-        setTimeout(() => drawerOverlay.classList.remove("opacity-0"), 10);
-      }
-    } else {
-      // Close drawer
-      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-      navDrawer.classList.add("-translate-x-full");
-
-      if (drawerOverlay) {
-        drawerOverlay.classList.add("opacity-0");
-        setTimeout(() => drawerOverlay.classList.add("hidden"), 300); // match transition duration
-      }
+    if (overlayOpenFrame !== undefined) {
+      window.cancelAnimationFrame(overlayOpenFrame);
+      overlayOpenFrame = undefined;
     }
   }
 
-  if (menuBtn) menuBtn.addEventListener("click", toggleDrawer);
-  if (closeDrawer) closeDrawer.addEventListener("click", toggleDrawer);
-  if (drawerOverlay) drawerOverlay.addEventListener("click", toggleDrawer);
+  function setBackgroundInert(inert: boolean) {
+    for (const element of backgroundElements) {
+      const wasInert = originalBackgroundInert.get(element) ?? false;
+      element.inert = inert || wasInert;
+    }
+  }
+
+  function openDrawer() {
+    if (!navDrawer || isDrawerOpen) return;
+
+    clearOverlayTransitions();
+    isDrawerOpen = true;
+    setBackgroundInert(true);
+    if (mobileHeader) mobileHeader.inert = true;
+    document.body.style.overflow = "hidden";
+    navDrawer.inert = false;
+    navDrawer.classList.remove("-translate-x-full");
+    menuBtn?.setAttribute("aria-expanded", "true");
+
+    if (drawerOverlay) {
+      drawerOverlay.classList.remove("hidden", "pointer-events-none");
+      drawerOverlay.classList.add("opacity-0");
+      overlayOpenFrame = window.requestAnimationFrame(() => {
+        if (isDrawerOpen) drawerOverlay.classList.remove("opacity-0");
+        overlayOpenFrame = undefined;
+      });
+    }
+
+    closeDrawerBtn?.focus();
+  }
+
+  function closeDrawer() {
+    if (!navDrawer || !isDrawerOpen) return;
+
+    clearOverlayTransitions();
+    isDrawerOpen = false;
+    navDrawer.inert = true;
+    navDrawer.classList.add("-translate-x-full");
+    menuBtn?.setAttribute("aria-expanded", "false");
+    setBackgroundInert(false);
+    if (mobileHeader) mobileHeader.inert = originalHeaderInert;
+    document.body.style.overflow = originalBodyOverflow;
+    menuBtn?.focus();
+
+    if (drawerOverlay) {
+      drawerOverlay.classList.add("opacity-0", "pointer-events-none");
+      overlayHideTimeout = window.setTimeout(() => {
+        if (!isDrawerOpen) drawerOverlay.classList.add("hidden");
+        overlayHideTimeout = undefined;
+      }, 300);
+    }
+  }
+
+  if (menuBtn) menuBtn.addEventListener("click", openDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeDrawer);
+  if (drawerOverlay) drawerOverlay.addEventListener("click", closeDrawer);
+
+  document.addEventListener("keydown", (event) => {
+    if (!isDrawerOpen || !navDrawer) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeDrawer();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusableElements = Array.from(
+      navDrawer.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled])",
+      ),
+    );
+
+    if (focusableElements.length === 0) {
+      event.preventDefault();
+      navDrawer.focus();
+      return;
+    }
+
+    const firstFocusable = focusableElements[0];
+    const lastFocusable = focusableElements[focusableElements.length - 1];
+
+    if (
+      event.shiftKey &&
+      (document.activeElement === firstFocusable ||
+        !navDrawer.contains(document.activeElement))
+    ) {
+      event.preventDefault();
+      lastFocusable.focus();
+    } else if (
+      !event.shiftKey &&
+      (document.activeElement === lastFocusable ||
+        !navDrawer.contains(document.activeElement))
+    ) {
+      event.preventDefault();
+      firstFocusable.focus();
+    }
+  });
 
   // Sticky Nav Shadow Logic (Throttled with requestAnimationFrame)
   const topNav = document.getElementById("topNav");
