@@ -1,8 +1,7 @@
 # Vasudhaiva Kulam Website
 
 The Vasudhaiva Kulam website introduces the organisation and its work,
-connects people with community initiatives, and makes it easier to donate,
-volunteer, or explore partnership opportunities.
+connects people with community initiatives, and makes it easier to donate or volunteer.
 
 The organisation is inspired by the Indian philosophy **Vasudhaiva Kutumbakam**
 — “the world is one family” — and focuses on education, health, community
@@ -21,12 +20,12 @@ welfare, and environmental stewardship.
 - **Donate:** UPI payment details and a QR code that visitors can copy, share,
   or download.
 - **Join us:** A volunteer-interest form.
-- **Contact:** Contact information, a map, and an institutional / CSR
-  partnership enquiry form.
+- **Contact:** Contact details, a map, and general contact channels. The combined
+  institutional / CSR partnership enquiry form is temporarily unavailable.
 - **Privacy:** Information about the website's privacy practices.
 
-The site uses English and Hindi content in selected sections. Volunteer and
-partnership enquiries are submitted through Formspree.
+The site uses English and Hindi content in selected sections. Volunteer
+interest submissions are handled through Formspree.
 
 ## Technology
 
