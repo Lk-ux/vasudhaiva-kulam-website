@@ -3,15 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Volunteer & Member Registration | Vasudhaiva Kulam">
-  <main
-    class="grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20 flex flex-col gap-10 md:gap-14"
-  >
+  <main class="grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20 flex flex-col gap-10 md:gap-14">
     <header class="text-center max-w-3xl mx-auto space-y-4">
       <h1 class="font-display text-display-lg text-primary">
-        Get Involved<br />
-        <span class="text-secondary opacity-90 text-3xl md:text-4xl" lang="hi"
-          >हमसे जुड़ें</span
-        >
+        Get Involved
+        <br />
+        <span class="text-secondary opacity-90 text-3xl md:text-4xl" lang="hi">
+          हमसे जुड़ें
+        </span>
       </h1>
       <p class="font-sans text-body-lg text-on-surface-variant">
         Apply to volunteer or become a member of Vasudhaiva Kulam. Tell us a
@@ -34,8 +33,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <div class="space-y-5">
           <div>
-            <p
-              class="font-sans text-label-caps font-semibold uppercase tracking-wider text-secondary mb-2">
+            <p class="font-sans text-label-caps font-semibold uppercase tracking-wider text-secondary mb-2">
               Registration
             </p>
             <h2 class="font-display text-headline-md text-on-surface">
@@ -50,7 +48,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div>
             <label
               for="vol-name"
-              class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+              class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+            >
               Full name <span aria-hidden="true">*</span>
             </label>
             <input
@@ -65,13 +64,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
 
           <fieldset class="space-y-3">
-            <legend
-              class="font-sans text-body-md font-semibold text-on-surface">
-              How would you like to get involved? <span aria-hidden="true">*</span>
+            <legend class="font-sans text-body-md font-semibold text-on-surface">
+              How would you like to get involved?{" "}
+              <span aria-hidden="true">*</span>
             </legend>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label
-                class="flex items-start gap-3 rounded-lg border border-outline-variant p-4 cursor-pointer hover:bg-surface-container">
+              <label class="flex items-start gap-3 rounded-lg border border-outline-variant p-4 cursor-pointer hover:bg-surface-container">
                 <input
                   class="mt-1 size-4 accent-secondary"
                   type="radio"
@@ -80,18 +78,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   required
                 />
                 <span>
-                  <span
-                    class="block font-semibold text-on-surface">
+                  <span class="block font-semibold text-on-surface">
                     Volunteer
                   </span>
-                  <span
-                    class="block text-body-md text-on-surface-variant">
+                  <span class="block text-body-md text-on-surface-variant">
                     Contribute time or skills to activities.
                   </span>
                 </span>
               </label>
-              <label
-                class="flex items-start gap-3 rounded-lg border border-outline-variant p-4 cursor-pointer hover:bg-surface-container">
+              <label class="flex items-start gap-3 rounded-lg border border-outline-variant p-4 cursor-pointer hover:bg-surface-container">
                 <input
                   class="mt-1 size-4 accent-secondary"
                   type="radio"
@@ -99,12 +94,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   value="Become a Member"
                 />
                 <span>
-                  <span
-                    class="block font-semibold text-on-surface">
+                  <span class="block font-semibold text-on-surface">
                     Become a Member
                   </span>
-                  <span
-                    class="block text-body-md text-on-surface-variant">
+                  <span class="block text-body-md text-on-surface-variant">
                     Apply to join the organisation as a member.
                   </span>
                 </span>
@@ -113,13 +106,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </fieldset>
 
           <fieldset class="space-y-3">
-            <legend
-              class="font-sans text-body-md font-semibold text-on-surface">
+            <legend class="font-sans text-body-md font-semibold text-on-surface">
               Contact details <span aria-hidden="true">*</span>
             </legend>
             <p
               id="contact-help"
-              class="font-sans text-sm text-on-surface-variant">
+              class="font-sans text-sm text-on-surface-variant"
+            >
               Provide at least one way for us to contact you. You may provide
               either or both.
             </p>
@@ -127,7 +120,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <div>
                 <label
                   for="vol-phone"
-                  class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                  class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+                >
                   Phone number
                 </label>
                 <input
@@ -144,7 +138,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <div>
                 <label
                   for="vol-email"
-                  class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                  class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+                >
                   Email address
                 </label>
                 <input
@@ -161,35 +156,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <p
               id="contact-error"
               class="font-sans text-sm text-error"
-              aria-live="polite">
-            </p>
+              aria-live="polite"
+            ></p>
           </fieldset>
         </div>
 
         <details class="border-t border-outline-variant/60 pt-6 group">
-          <summary
-            class="cursor-pointer flex items-center justify-between gap-4 font-display text-title-sm font-semibold text-on-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tertiary">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 font-display text-title-sm font-semibold text-on-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tertiary">
             <span>2. Optional personal details</span>
-            <span
-              class="text-sm font-normal text-on-surface-variant group-open:hidden">
+            <span class="text-sm font-normal text-on-surface-variant group-open:hidden">
               Show fields
             </span>
-            <span
-              class="text-sm font-normal text-on-surface-variant hidden group-open:inline">
+            <span class="text-sm font-normal text-on-surface-variant hidden group-open:inline">
               Hide fields
             </span>
           </summary>
           <p class="font-sans text-body-md text-on-surface-variant mt-3 mb-5">
-            Share only the details you are comfortable providing. You can
-            submit the form without opening this section.
+            Share only the details you are comfortable providing. You can submit
+            the form without opening this section.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
             <div>
               <label
                 for="parent-name"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
-                Father's / Mother's name <span class="font-normal text-on-surface-variant">(optional)</span>
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
+                Father's / Mother's name{" "}
+                <span class="font-normal text-on-surface-variant">
+                  (optional)
+                </span>
               </label>
               <input
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
@@ -203,8 +199,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div>
               <label
                 for="date-of-birth"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
-                Date of birth <span class="font-normal text-on-surface-variant">(optional)</span>
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
+                Date of birth{" "}
+                <span class="font-normal text-on-surface-variant">
+                  (optional)
+                </span>
               </label>
               <input
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
@@ -216,15 +216,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               />
               <p
                 id="dob-help"
-                class="font-sans text-sm text-on-surface-variant mt-1">
+                class="font-sans text-sm text-on-surface-variant mt-1"
+              >
                 Applicants must be at least 16 years old.
               </p>
             </div>
             <div>
               <label
                 for="gender"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
-                Gender <span class="font-normal text-on-surface-variant">(optional)</span>
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
+                Gender{" "}
+                <span class="font-normal text-on-surface-variant">
+                  (optional)
+                </span>
               </label>
               <select
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
@@ -240,8 +245,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div>
               <label
                 for="occupation"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
-                Occupation / Profession <span class="font-normal text-on-surface-variant">(optional)</span>
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
+                Occupation / Profession{" "}
+                <span class="font-normal text-on-surface-variant">
+                  (optional)
+                </span>
               </label>
               <input
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
@@ -255,8 +264,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div class="sm:col-span-2">
               <label
                 for="address"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
-                Address <span class="font-normal text-on-surface-variant">(optional)</span>
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
+                Address{" "}
+                <span class="font-normal text-on-surface-variant">
+                  (optional)
+                </span>
               </label>
               <textarea
                 class="input-minimal w-full font-sans text-body-md text-on-surface resize-y"
@@ -270,8 +283,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div>
               <label
                 for="city"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
-                City <span class="font-normal text-on-surface-variant">(optional)</span>
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
+                City{" "}
+                <span class="font-normal text-on-surface-variant">
+                  (optional)
+                </span>
               </label>
               <input
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
@@ -285,8 +302,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div>
               <label
                 for="state"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
-                State <span class="font-normal text-on-surface-variant">(optional)</span>
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
+                State{" "}
+                <span class="font-normal text-on-surface-variant">
+                  (optional)
+                </span>
               </label>
               <input
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
@@ -300,8 +321,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div>
               <label
                 for="pin-code"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
-                PIN code <span class="font-normal text-on-surface-variant">(optional)</span>
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
+                PIN code{" "}
+                <span class="font-normal text-on-surface-variant">
+                  (optional)
+                </span>
               </label>
               <input
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
@@ -316,7 +341,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               />
               <p
                 id="pin-help"
-                class="font-sans text-sm text-on-surface-variant mt-1">
+                class="font-sans text-sm text-on-surface-variant mt-1"
+              >
                 Enter a 6-digit Indian PIN code, if applicable.
               </p>
             </div>
@@ -324,15 +350,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </details>
 
         <details class="border-t border-outline-variant/60 pt-6 group">
-          <summary
-            class="cursor-pointer flex items-center justify-between gap-4 font-display text-title-sm font-semibold text-on-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tertiary">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 font-display text-title-sm font-semibold text-on-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tertiary">
             <span>3. Interests, skills and experience</span>
-            <span
-              class="text-sm font-normal text-on-surface-variant group-open:hidden">
+            <span class="text-sm font-normal text-on-surface-variant group-open:hidden">
               Show fields
             </span>
-            <span
-              class="text-sm font-normal text-on-surface-variant hidden group-open:inline">
+            <span class="text-sm font-normal text-on-surface-variant hidden group-open:inline">
               Hide fields
             </span>
           </summary>
@@ -341,9 +364,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </p>
 
           <fieldset class="space-y-3">
-            <legend
-              class="font-sans text-body-md font-semibold text-on-surface">
-              Areas of interest <span class="font-normal text-on-surface-variant">(select any)</span>
+            <legend class="font-sans text-body-md font-semibold text-on-surface">
+              Areas of interest{" "}
+              <span class="font-normal text-on-surface-variant">
+                (select any)
+              </span>
             </legend>
             <div class="flex flex-wrap gap-3">
               <div>
@@ -352,10 +377,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-teaching"
                   type="checkbox"
                   name="Interests"
-                  value="Teaching / Education" />
+                  value="Teaching / Education"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-teaching">
+                  for="interest-teaching"
+                >
                   Teaching / Education
                 </label>
               </div>
@@ -365,10 +392,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-health"
                   type="checkbox"
                   name="Interests"
-                  value="Health & Awareness" />
+                  value="Health & Awareness"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-health">
+                  for="interest-health"
+                >
                   Health & Awareness
                 </label>
               </div>
@@ -378,10 +407,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-women"
                   type="checkbox"
                   name="Interests"
-                  value="Women Empowerment" />
+                  value="Women Empowerment"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-women">
+                  for="interest-women"
+                >
                   Women Empowerment
                 </label>
               </div>
@@ -391,10 +422,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-environment"
                   type="checkbox"
                   name="Interests"
-                  value="Environmental" />
+                  value="Environmental"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-environment">
+                  for="interest-environment"
+                >
                   Environmental
                 </label>
               </div>
@@ -404,10 +437,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-animal"
                   type="checkbox"
                   name="Interests"
-                  value="Animal welfare" />
+                  value="Animal welfare"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-animal">
+                  for="interest-animal"
+                >
                   Animal welfare
                 </label>
               </div>
@@ -417,10 +452,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-social"
                   type="checkbox"
                   name="Interests"
-                  value="Social Work" />
+                  value="Social Work"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-social">
+                  for="interest-social"
+                >
                   Social Work
                 </label>
               </div>
@@ -430,10 +467,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-fundraising"
                   type="checkbox"
                   name="Interests"
-                  value="Fundraising" />
+                  value="Fundraising"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-fundraising">
+                  for="interest-fundraising"
+                >
                   Fundraising
                 </label>
               </div>
@@ -443,10 +482,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-events"
                   type="checkbox"
                   name="Interests"
-                  value="Event Management" />
+                  value="Event Management"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-events">
+                  for="interest-events"
+                >
                   Event Management
                 </label>
               </div>
@@ -456,10 +497,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-digital"
                   type="checkbox"
                   name="Interests"
-                  value="Digital Support (Marketing / Social Media / etc)" />
+                  value="Digital Support (Marketing / Social Media / etc)"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-digital">
+                  for="interest-digital"
+                >
                   Digital Support (Marketing / Social Media / etc)
                 </label>
               </div>
@@ -469,10 +512,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-admin"
                   type="checkbox"
                   name="Interests"
-                  value="Administration" />
+                  value="Administration"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-admin">
+                  for="interest-admin"
+                >
                   Administration
                 </label>
               </div>
@@ -482,10 +527,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-research"
                   type="checkbox"
                   name="Interests"
-                  value="Research and Development" />
+                  value="Research and Development"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-research">
+                  for="interest-research"
+                >
                   Research and Development
                 </label>
               </div>
@@ -495,10 +542,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-fieldwork"
                   type="checkbox"
                   name="Interests"
-                  value="Fieldwork" />
+                  value="Fieldwork"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-fieldwork">
+                  for="interest-fieldwork"
+                >
                   Fieldwork
                 </label>
               </div>
@@ -508,10 +557,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-web"
                   type="checkbox"
                   name="Interests"
-                  value="Web Development" />
+                  value="Web Development"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-web">
+                  for="interest-web"
+                >
                   Web Development
                 </label>
               </div>
@@ -521,10 +572,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   id="interest-micro"
                   type="checkbox"
                   name="Interests"
-                  value="Micro-volunteering" />
+                  value="Micro-volunteering"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-micro">
+                  for="interest-micro"
+                >
                   Micro-volunteering
                 </label>
               </div>
@@ -535,10 +588,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   type="checkbox"
                   name="Interests"
                   value="Others"
-                  aria-controls="other-interest-fields" />
+                  aria-controls="other-interest-fields"
+                />
                 <label
                   class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container"
-                  for="interest-other-checkbox">
+                  for="interest-other-checkbox"
+                >
                   Others
                 </label>
               </div>
@@ -546,7 +601,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div id="other-interest-fields" class="mt-4" hidden>
               <label
                 for="other-interest"
-                class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+              >
                 Other area of interest <span aria-hidden="true">*</span>
               </label>
               <input
@@ -560,7 +616,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               />
               <p
                 id="other-interest-help"
-                class="font-sans text-sm text-on-surface-variant mt-1">
+                class="font-sans text-sm text-on-surface-variant mt-1"
+              >
                 Please describe the area you selected.
               </p>
             </div>
@@ -569,10 +626,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div class="mt-6">
             <label
               for="skills-experience"
-              class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+              class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+            >
               Skills and Experience (if any)
-              <span
-                class="font-normal text-on-surface-variant">
+              <span class="font-normal text-on-surface-variant">
                 (optional)
               </span>
             </label>
@@ -588,10 +645,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div class="mt-6">
             <label
               for="vol-message"
-              class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+              class="block font-sans text-body-md font-semibold text-on-surface mb-1"
+            >
               Reason to join
-              <span
-                class="font-normal text-on-surface-variant">
+              <span class="font-normal text-on-surface-variant">
                 (optional)
               </span>
             </label>
@@ -606,15 +663,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </details>
 
         <fieldset class="border-t border-outline-variant/60 pt-6 space-y-4">
-          <legend
-            class="font-display text-title-sm font-semibold text-on-surface">
+          <legend class="font-display text-title-sm font-semibold text-on-surface">
             4. Declaration and confirmation
           </legend>
           <p class="font-sans text-body-md text-on-surface-variant">
             Please read and confirm both statements before submitting.
           </p>
-          <label
-            class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
             <input
               class="mt-1 size-4 shrink-0 accent-secondary"
               type="checkbox"
@@ -622,10 +677,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               value="Agreed"
               required
             />
-            <span>The information provided is true and correct to the best of my knowledge.</span>
+            <span>
+              The information provided is true and correct to the best of my
+              knowledge.
+            </span>
           </label>
-          <label
-            class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
             <input
               class="mt-1 size-4 shrink-0 accent-secondary"
               type="checkbox"
@@ -635,8 +692,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             />
             <span>I confirm that I am at least 16 years old.</span>
           </label>
-          <label
-            class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
             <input
               class="mt-1 size-4 shrink-0 accent-secondary"
               type="checkbox"
@@ -644,10 +700,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               value="I have parent or guardian permission if I am under 18"
               required
             />
-            <span>If I am under 18, I confirm that I have permission from a parent or legal guardian to submit this form.</span>
+            <span>
+              If I am under 18, I confirm that I have permission from a parent
+              or legal guardian to submit this form.
+            </span>
           </label>
-          <label
-            class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
             <input
               class="mt-1 size-4 shrink-0 accent-secondary"
               type="checkbox"
@@ -656,13 +714,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               required
             />
             <span>
-              I have read the <a class="text-tertiary underline underline-offset-2 font-semibold" href="/privacy/">Privacy Policy</a>
+              I have read the{" "}
+              <a
+                class="text-tertiary underline underline-offset-2 font-semibold"
+                href="/privacy/"
+              >
+                Privacy Policy
+              </a>
               and consent to my application information being processed for
               volunteer or membership registration as described there.
             </span>
           </label>
-          <label
-            class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
             <input
               class="mt-1 size-4 shrink-0 accent-secondary"
               type="checkbox"
@@ -670,12 +733,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               value="Agreed"
               required
             />
-            <span>I agree to contribute to Vasudhaiva Kulam to the best of my ability and to follow the organisation's values and code of conduct.</span>
+            <span>
+              I agree to contribute to Vasudhaiva Kulam to the best of my
+              ability and to follow the organisation's values and code of
+              conduct.
+            </span>
           </label>
         </fieldset>
 
-        <aside
-          class="rounded-lg border border-outline-variant bg-surface-container-low p-4 space-y-2">
+        <aside class="rounded-lg border border-outline-variant bg-surface-container-low p-4 space-y-2">
           <h2 class="font-sans text-body-md font-semibold text-on-surface">
             Before you submit
           </h2>
@@ -686,7 +752,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             or other sensitive identifiers in this form or its free-text fields.
             <a
               class="text-tertiary underline underline-offset-2 font-semibold"
-              href="/privacy/">
+              href="/privacy/"
+            >
               Read the Privacy Policy
             </a>
             for details about processing, sharing and retention.
@@ -707,13 +774,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             class="font-sans text-body-md text-on-surface-variant"
             role="status"
             aria-live="polite"
-            aria-atomic="true">
-          </p>
+            aria-atomic="true"
+          ></p>
           <noscript>
             <p class="font-sans text-sm text-error">
               JavaScript is needed for the form's contact and age validation and
               submission feedback. Please enable JavaScript or use the details
-              on our <a class="underline" href="/contact/">Contact page</a>.
+              on our{" "}
+              <a class="underline" href="/contact/">
+                Contact page
+              </a>
+              .
             </p>
           </noscript>
         </div>
@@ -797,9 +868,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             return true;
           }
 
-          const selectedDate = new Date(
-            dateOfBirthInput.value + "T00:00:00",
-          );
+          const selectedDate = new Date(dateOfBirthInput.value + "T00:00:00");
           const isTooYoung =
             Number.isNaN(selectedDate.getTime()) || selectedDate > ageLimit;
           const message = isTooYoung
@@ -899,7 +968,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           } catch {
             statusMessage.textContent =
               "We could not submit your application. Please try again, or " +
-                "contact us using the Contact page.";
+              "contact us using the Contact page.";
           } finally {
             submitButton.disabled = false;
             submitButton.textContent = "Submit application";
