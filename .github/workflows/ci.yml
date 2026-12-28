@@ -7,7 +7,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -22,6 +22,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.head_ref || github.ref }}
           fetch-depth: 0
 
       - name: Set up Node.js
@@ -32,6 +33,18 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Apply repository Prettier formatting to the privacy page
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          npx prettier --write src/pages/privacy.astro
+          if ! git diff --quiet -- src/pages/privacy.astro; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/pages/privacy.astro
+            git commit -m "style(privacy): apply repository Prettier formatting"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
 
       - name: Run checks
         run: npm run check
