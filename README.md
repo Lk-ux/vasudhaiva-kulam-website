@@ -1,8 +1,7 @@
 # Vasudhaiva Kulam Website
 
 The Vasudhaiva Kulam website introduces the organisation and its work,
-connects people with community initiatives, and makes it easier to donate,
-volunteer, or explore partnership opportunities.
+connects people with community initiatives, and makes it easier to donate or volunteer.
 
 The organisation is inspired by the Indian philosophy **Vasudhaiva Kutumbakam**
 — “the world is one family” — and focuses on education, health, community
@@ -21,12 +20,12 @@ welfare, and environmental stewardship.
 - **Donate:** UPI payment details and a QR code that visitors can copy, share,
   or download.
 - **Join us:** A volunteer-interest form.
-- **Contact:** Contact information, a map, and an institutional / CSR
-  partnership enquiry form.
+- **Contact:** Contact details, a map, and general contact channels. The combined
+  institutional / CSR partnership enquiry form is temporarily unavailable.
 - **Privacy:** Information about the website's privacy practices.
 
-The site uses English and Hindi content in selected sections. Volunteer and
-partnership enquiries are submitted through Formspree.
+The site uses English and Hindi content in selected sections. Volunteer
+interest submissions are handled through Formspree.
 
 ## Technology
 
@@ -101,6 +100,7 @@ npm run build
 │   └── styles/              # Global and page-specific styles
 ├── .github/workflows/      # GitHub Actions CI workflow
 ├── DESIGN.md               # Visual design system and UI guidelines
+├── QA_CHECKLIST.md         # UI/UX and frontend verification checklist
 ├── astro.config.mjs        # Astro and canonical site configuration
 └── package.json            # Dependencies and npm scripts
 ```
@@ -112,6 +112,7 @@ npm run build
 - Update the homepage impact statistics in `src/data/stats.ts`.
 - Edit page content in `src/pages/` and shared UI in `src/components/`.
 - Keep visual changes aligned with the design guidance in `DESIGN.md`.
+- Use `QA_CHECKLIST.md` to verify meaningful UI changes and record any checks that could not be performed.
 
 ## Continuous integration
 

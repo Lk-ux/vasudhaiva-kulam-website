@@ -51,6 +51,20 @@ Do not assume a command, package manager, test suite, environment variable, serv
 7. Prefer existing dependencies and utilities. Do not add a production dependency, change a major version, introduce a new service, or change licensing obligations without explaining the need and obtaining approval when the choice materially affects the project.
 8. Do not invent project conventions. When a convention is unclear, choose the least surprising option consistent with the surrounding code and document the assumption.
 
+### UI/UX and visual quality
+
+For any user-facing interface change:
+
+1. Read DESIGN.md and QA_CHECKLIST.md before implementation. Treat DESIGN.md as the canonical project design guidance and src/styles/global.css as the implementation source for active design tokens.
+2. Inspect nearby pages and shared components before introducing new patterns. Reuse established tokens and components; do not invent arbitrary colors, typography scales, spacing values, radii, shadows, or interaction patterns.
+3. Establish clear visual hierarchy. Prioritize the user's primary task, make important actions discoverable, use whitespace deliberately, and avoid unnecessary cards, decoration, gradients, shadows, or generic template aesthetics.
+4. Preserve the organisation's visual identity and bilingual context. Give Devanagari content enough line-height and room for matras. Use authentic, relevant imagery where available; do not invent impact statistics, testimonials, achievements, endorsements, or other organisational claims.
+5. Select responsive checks based on the affected layout and risk. For substantial, shared, or breakpoint-sensitive layout changes, verify representative mobile, tablet, desktop, and relevant intermediate widths. For content-only, isolated, or otherwise low-risk changes, check only the viewport(s) needed to validate the affected behaviour; do not require the full viewport matrix by default. Check navigation, forms, images, grids, text wrapping, touch targets, clipped content, and horizontal overflow wherever those areas are affected.
+6. Implement and verify the interaction states relevant to the affected controls and flows, including hover, focus-visible, active, disabled, loading, validation, empty, error, and success states as applicable. Broader interaction changes should cover the relevant success, failure, loading, and validation paths; do not require checks for unrelated states. Respect reduced-motion preferences and avoid motion that obscures content or delays tasks.
+7. Use semantic HTML and accessible patterns. Check keyboard operation, visible focus, labels, useful alternative text, contrast for actual foreground/background pairs, and errors that are not communicated by color alone. Do not assume the palette is WCAG-compliant without checking the combinations used.
+8. Inspect the rendered interface after meaningful UI changes when browser preview or automation is available. A successful build or type-check is not visual verification. Record the pages, viewports, and key flows inspected; report anything that could not be checked.
+9. Consider user-perceived performance for image-heavy or interactive changes. Avoid unnecessarily large assets, avoidable client-side JavaScript, layout shifts, and expensive animations; measure or profile when performance is material to the task.
+
 ## 5. Verification is part of implementation
 
 1. Establish a relevant baseline where practical before editing, especially for existing failures.
@@ -164,6 +178,7 @@ This file is intentionally project-agnostic. For each repository, discover and f
 - Setup, build, test, lint, type-check, migration, and deployment commands.
 - Package manager, lockfile policy, runtime and tool versions.
 - Directory ownership, generated code, code style, API contracts, and compatibility requirements.
+- The project UI standards in DESIGN.md, active tokens in src/styles/global.css, and verification steps in QA_CHECKLIST.md.
 - CI requirements, branch protections, release process, and security-sensitive areas.
 
 If these details are not documented and matter to the task, identify the gap and propose a concise project-specific addition to this file or a nested `AGENTS.md`. Keep this baseline broadly reusable; put specialized rules close to the code they govern.

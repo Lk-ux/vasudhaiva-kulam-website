@@ -98,16 +98,16 @@ spacing:
 
 The design system is rooted in the philosophy of global kinship, blending traditional Indian cultural signifiers with a modern, professional NGO framework. The style is **Corporate Modern with Ethnocentric Accents**, prioritizing clarity, trust, and a vibrant community spirit.
 
-The aesthetic leverages a high-contrast white base to ensure the symbolic saffron, green, and navy colors feel intentional and energetic rather than overwhelming. The interface should feel transparent and accessible, utilizing generous whitespace to allow bilingual content to breathe. Visuals should prioritize authentic, high-resolution photography of real community impact, avoiding generic stock imagery in favor of "human-first" storytelling.
+The aesthetic leverages a calm, near-white base to ensure the symbolic saffron, green, and indigo-blue accents feel intentional and energetic rather than overwhelming. The interface should feel transparent and accessible, utilizing generous whitespace to allow bilingual content to breathe. Visuals should prioritize authentic, high-resolution photography of real community impact, avoiding generic stock imagery in favor of "human-first" storytelling.
 
 ## Colors
 
-This palette is designed for high visibility and WCAG AA compliance.
+These are the project's design tokens, not an automatic guarantee of WCAG compliance. Check the actual foreground/background combinations used for text, controls, borders, and focus indicators against the applicable contrast requirements.
 
 - **Primary (Saffron):** Used for primary actions, highlights, and energy. It represents transformation and service.
 - **Secondary (Deep Green):** Used for impact metrics, success states, and growth-related content.
-- **Tertiary (Navy Blue):** (#4b53bc) Used for headers, footers, and authoritative typography to ground the design in stability and trust.
-- **Background:** A pure white (#FFFFFF) background is mandatory to maintain high legibility for complex bilingual scripts.
+- **Tertiary (Indigo Blue):** (#4b53bc) Used as a supporting accent for selected headings, links, and interface elements. Keep it distinct from the primary saffron and secondary green roles.
+- **Background and surfaces:** The current implementation uses the near-white background/surface token (#f9f9f9) and white (#ffffff) for the lowest container surface. Use the existing tokens rather than assuming every page background must be pure white.
 
 ## Typography
 
@@ -116,7 +116,7 @@ The typography system is dual-purpose, optimized for both Latin and Devanagari s
 - **Bilingual Balance:** Devanagari script requires more vertical space than Latin; therefore, a minimum `line-height` of 1.6 is enforced for all body text to prevent vowel markers (matras) from clashing.
 - **Poppins:** Used for headlines and "Donate" buttons for its friendly geometric curves and excellent Devanagari rendering.
 - **Inter:** Used for functional UI elements and long-form body text due to its high legibility and neutral tone.
-- **Hierarchy:** Use Navy Blue for headlines to establish authority, and Saffron for sub-headings to maintain warmth.
+- **Hierarchy:** Use Indigo Blue (#4b53bc) for selected headlines to establish authority, and Saffron for sub-headings to maintain warmth.
 
 ## Layout & Spacing
 
@@ -131,11 +131,11 @@ The design system utilizes a **12-column fluid grid** for desktop and a **4-colu
 
 This design system uses a **Tonal Layering** approach combined with subtle **Ambient Shadows**.
 
-- **Surface:** All primary containers use the white background.
-- **Elevation 1 (Cards):** Used for impact stories and pillar cards. A very soft, diffused Navy Blue tint shadow (`rgba(0, 0, 128, 0.05)`) with a 12px blur radius and 4px vertical offset.
-- **Elevation 2 (Interactive):** Used for "Donate" buttons on hover. Increase shadow spread and opacity to provide tactile feedback.
-- **Outlines:** In lieu of heavy shadows, use 1px borders in a very light grey (#F0F0F0) to define sections without adding visual weight.
-- **Glassmorphism:** "Glass Cards utilize a glassmorphism effect with an 85% opaque white background, a 12px backdrop blur, and a soft ambient shadow (`--shadow-glass`) to create transparent elevation."
+- **Surface:** Use the near-white background/surface token (#f9f9f9) for page backgrounds. Use the white surface-container-lowest token (#ffffff) for the lowest container surface; use the other surface-container tokens for additional tonal layers where needed.
+- **Elevation 1 (Cards):** Used for impact stories and pillar cards. A very soft, diffused deep-navy tint shadow (`rgba(0, 0, 128, 0.05)`) with a 12px blur radius and 4px vertical offset.
+- **Elevation 2 (Interactive):** Use a restrained elevation change for interactive emphasis where it improves feedback; do not make every control appear elevated.
+- **Outlines:** Prefer subtle borders in a light neutral to define sections without adding visual weight.
+- **Glassmorphism:** The glass-card utility exists for selective use. Apply it only when it improves layering and preserves text contrast; do not make glass effects the default for cards or content sections.
 
 ## Shapes
 
@@ -147,9 +147,49 @@ The shape language is **Rounded (0.5rem)**, striking a balance between the serio
 
 ## Components
 
-- **Donate Button (दान करें):** The high-visibility primary action. Background: Saffron (#FF9933), Text: White (#FFFFFF). It should be the most prominent element in any header or hero section.
-- **Pillar Cards:** Three-column cards representing the NGO's core missions. Each card includes a top-weighted authentic image, a Title in Navy Blue, and a short bilingual description.
-- **Impact Counters:** Large-scale numbers in Deep Green (#056e00) to represent transparency and results. Accompanied by a label in Navy Blue.
+- **Donate Button (दान करें):** The high-visibility primary action. Use the saffron primary-container token (#FF9933) with the paired on-primary-container text token (#693800) for legibility. Keep the action prominent without making it visually compete with every other element.
+- **Pillar Cards:** Three-column cards representing the NGO's core missions. Each card includes a top-weighted authentic image, a Title in Indigo Blue, and a short bilingual description.
+- **Impact Counters:** Large-scale numbers in Deep Green (#056e00) to represent transparency and results. Accompanied by a label in Indigo Blue.
 - **Bilingual Toggle:** A clean, pill-shaped switch in the navigation bar allowing users to jump between Hindi and English seamlessly.
 - **Social Proof / Testimonials:** Use a "Quote Card" style with a small circular avatar of the community member, using the Deep Green as a left-border accent to denote growth and positivity.
 - **Input Fields:** Minimalist design with a Tertiary (#4b53bc) bottom border that transitions to a Saffron focus state.
+
+## Visual hierarchy and content density
+
+- Make the purpose of each page and the primary next action clear near the start of the page.
+- Give headings, body copy, supporting labels, and calls to action distinct but consistent roles.
+- Use whitespace to separate ideas and sections. Avoid adding cards or bordered containers when spacing and typography are sufficient.
+- Keep dashboards, forms, initiative pages, and editorial sections proportionate to their actual information needs. Do not force every page into the same card grid.
+- Prefer concise, scannable content. Preserve important context and do not hide essential information behind decorative interactions.
+
+## Responsive behaviour
+
+- Treat the mobile layout as a first-class experience, not a compressed desktop layout.
+- Use the existing Tailwind breakpoints and project spacing tokens unless there is a documented reason to extend them.
+- Check intermediate widths as well as common mobile, tablet, and desktop sizes.
+- Ensure navigation, forms, buttons, images, cards, and bilingual text reflow without overlap, clipping, or horizontal scrolling.
+- Keep touch controls comfortably usable and preserve clear focus indicators for keyboard users.
+
+## Interaction and accessibility
+
+- Provide visible hover, focus-visible, active, and disabled states for interactive controls.
+- For asynchronous or form interactions, provide appropriate loading, validation, success, empty, and error feedback.
+- Use semantic elements for their intended purpose; do not use clickable non-interactive containers when a link or button is appropriate.
+- Ensure controls have accessible names, form fields have labels, images have meaningful alternative text when informative, and keyboard users can complete essential tasks.
+- Check contrast for the real text and control combinations used. Do not infer WCAG compliance from the palette alone.
+- Respect prefers-reduced-motion; animation should communicate state or provide useful feedback, not decorate every interaction.
+
+## Imagery, bilingual content, and trust
+
+- Prefer authentic, relevant photography of the organisation's people and work when approved assets are available. Do not substitute generic stock or AI-generated imagery for real impact evidence.
+- Preserve the organisation's identity and the meaning of its Hindi and English content. Avoid awkward truncation or layout assumptions that work only for Latin text.
+- Allow Devanagari text sufficient line-height and vertical room for matras; verify actual Hindi content in the rendered layout.
+- Use only verified organisational statistics, programme details, testimonials, endorsements, and donation/payment claims. Do not create plausible-looking placeholder claims.
+- Optimise image dimensions and formats for their display size, provide useful alternative text, and avoid layout shifts while media loads.
+
+## Design token maintenance
+
+- Keep the design tokens documented here aligned with the active values in src/styles/global.css.
+- When a token changes, update both the implementation and this document in the same change.
+- Prefer the existing Poppins display and Inter interface/body type roles. Introduce another typeface only when there is a clear, documented need.
+- Use the existing 8px spacing rhythm as the default, while allowing content-driven exceptions where a strict multiple would harm layout or readability.
