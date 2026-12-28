@@ -106,10 +106,33 @@
 }
 
 @utility tag-checkbox {
+  & + label::before {
+    content: "";
+    display: inline-grid;
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+    place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
   &:checked + label {
     background-color: var(--color-primary-container);
-    color: var(--color-on-primary);
-    border-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    border-color: var(--color-primary);
+  }
+
+  &:checked + label::before {
+    content: "✓";
+    border-color: var(--color-on-primary-container);
+  }
+
+  &:focus-visible + label {
+    outline: 2px solid var(--color-tertiary);
+    outline-offset: 3px;
   }
 }
 
@@ -122,10 +145,11 @@
   padding-bottom: 0.75rem;
   transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-  &:focus {
-    outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--color-tertiary);
+    outline-offset: 2px;
     box-shadow: none;
-    border-bottom-color: var(--color-primary-container);
+    border-bottom-color: var(--color-tertiary);
   }
 }
 
