@@ -621,15 +621,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           event.preventDefault();
           statusMessage.textContent = "";
 
-          const hasContact = updateContactValidity();
-          updateAgeValidity();
+          updateContactValidity();
+          const isAgeValid = updateAgeValidity();
           updateOtherInterest();
+          const isOtherInterestValid =
+            !otherCheckbox.checked || Boolean(otherInput.value.trim());
 
-          if (!updateAgeValidity() || (otherCheckbox.checked && !otherInput.value.trim())) {
-            const invalidDetails = (!updateAgeValidity()
-              ? dateOfBirthInput
-              : otherInput
-            ).closest("details");
+          if (!isAgeValid || !isOtherInterestValid) {
+            const invalidField = isAgeValid ? otherInput : dateOfBirthInput;
+            const invalidDetails = invalidField.closest("details");
             if (invalidDetails instanceof HTMLDetailsElement) {
               invalidDetails.open = true;
             }
