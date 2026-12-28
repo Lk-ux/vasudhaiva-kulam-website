@@ -2,142 +2,677 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Join Vasudhaiva Kulam">
+<BaseLayout title="Volunteer & Member Registration | Vasudhaiva Kulam">
   <main
-    class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20 flex flex-col gap-section-gap"
+    class="grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20 flex flex-col gap-10 md:gap-14"
   >
-    <!-- Hero Section -->
-    <header class="text-center max-w-3xl mx-auto space-y-6">
-      <h1 class="font-display text-display-lg md:text-display-lg text-primary">
-        Get Involved<br /><span
-          class="text-secondary opacity-80 text-3xl md:text-4xl"
+    <header class="text-center max-w-3xl mx-auto space-y-4">
+      <h1 class="font-display text-display-lg text-primary">
+        Get Involved<br />
+        <span class="text-secondary opacity-90 text-3xl md:text-4xl" lang="hi"
           >हमसे जुड़ें</span
         >
       </h1>
       <p class="font-sans text-body-lg text-on-surface-variant">
-        Join the global kinship. Whether you have an hour a week or represent an
-        institution looking to partner, there is a place for you here.
+        Apply to volunteer or become a member of Vasudhaiva Kulam. Tell us a
+        little about yourself and how you would like to contribute.
       </p>
     </header>
-    <!-- Bento Grid Layout for Forms and Contact -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-      <!-- Volunteer Form (Spans 8 columns on large screens) -->
-      <section class="lg:col-span-7 glass-card p-6 md:p-10 rounded-xl">
-        <div class="flex items-center gap-3 mb-8">
-          <span
-            class="material-symbols-outlined text-3xl text-secondary"
-            style="font-variation-settings: 'FILL' 1;">volunteer_activism</span
-          >
-          <h2
-            class="font-display text-headline-md md:font-display md:text-headline-md text-on-surface"
-          >
-            Volunteer With Us
-          </h2>
+
+    <section class="w-full max-w-4xl mx-auto">
+      <form
+        id="join-form"
+        class="bg-surface rounded-xl border border-outline-variant/60 p-5 sm:p-8 md:p-10 space-y-8"
+        action="https://formspree.io/f/mzezdbvy"
+        method="POST"
+      >
+        <input
+          type="hidden"
+          name="_subject"
+          value="New volunteer or member registration"
+        />
+
+        <div class="space-y-5">
+          <div>
+            <p class="font-sans text-label-caps font-semibold uppercase tracking-wider text-secondary mb-2">
+              Registration
+            </p>
+            <h2 class="font-display text-headline-md text-on-surface">
+              1. Your application
+            </h2>
+            <p class="font-sans text-body-md text-on-surface-variant mt-2">
+              Fields marked <span aria-hidden="true">*</span> are required.
+              Other details are optional.
+            </p>
+          </div>
+
+          <div>
+            <label for="vol-name" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+              Full name <span aria-hidden="true">*</span>
+            </label>
+            <input
+              class="input-minimal w-full font-sans text-body-md text-on-surface"
+              id="vol-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="120"
+              required
+            />
+          </div>
+
+          <fieldset class="space-y-3">
+            <legend class="font-sans text-body-md font-semibold text-on-surface">
+              How would you like to get involved? <span aria-hidden="true">*</span>
+            </legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-start gap-3 rounded-lg border border-outline-variant p-4 cursor-pointer hover:bg-surface-container">
+                <input
+                  class="mt-1 size-4 accent-secondary"
+                  type="radio"
+                  name="membership_type"
+                  value="Volunteer"
+                  required
+                />
+                <span>
+                  <span class="block font-semibold text-on-surface">Volunteer</span>
+                  <span class="block text-body-md text-on-surface-variant">Contribute time or skills to activities.</span>
+                </span>
+              </label>
+              <label class="flex items-start gap-3 rounded-lg border border-outline-variant p-4 cursor-pointer hover:bg-surface-container">
+                <input
+                  class="mt-1 size-4 accent-secondary"
+                  type="radio"
+                  name="membership_type"
+                  value="Become a Member"
+                />
+                <span>
+                  <span class="block font-semibold text-on-surface">Become a Member</span>
+                  <span class="block text-body-md text-on-surface-variant">Apply to join the organisation as a member.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-3">
+            <legend class="font-sans text-body-md font-semibold text-on-surface">
+              Contact details <span aria-hidden="true">*</span>
+            </legend>
+            <p id="contact-help" class="font-sans text-sm text-on-surface-variant">
+              Provide at least one way for us to contact you. You may provide
+              either or both.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="vol-phone" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                  Phone number
+                </label>
+                <input
+                  class="input-minimal w-full font-sans text-body-md text-on-surface"
+                  id="vol-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  maxlength="30"
+                  aria-describedby="contact-help contact-error"
+                />
+              </div>
+              <div>
+                <label for="vol-email" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                  Email address
+                </label>
+                <input
+                  class="input-minimal w-full font-sans text-body-md text-on-surface"
+                  id="vol-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  aria-describedby="contact-help contact-error"
+                />
+              </div>
+            </div>
+            <p id="contact-error" class="font-sans text-sm text-error" aria-live="polite"></p>
+          </fieldset>
         </div>
-        <form
-          class="space-y-6"
-          action="https://formspree.io/f/mzezdbvy"
-          method="POST"
-        >
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <details class="border-t border-outline-variant/60 pt-6 group">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 font-display text-title-sm font-semibold text-on-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tertiary">
+            <span>2. Optional personal details</span>
+            <span class="text-sm font-normal text-on-surface-variant group-open:hidden">Show fields</span>
+            <span class="text-sm font-normal text-on-surface-variant hidden group-open:inline">Hide fields</span>
+          </summary>
+          <p class="font-sans text-body-md text-on-surface-variant mt-3 mb-5">
+            Share only the details you are comfortable providing. You can
+            submit the form without opening this section.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
             <div>
-              <label for="vol-name">Full Name</label>
+              <label for="parent-name" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                Father's / Mother's name <span class="font-normal text-on-surface-variant">(optional)</span>
+              </label>
               <input
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
-                id="vol-name"
-                placeholder="Full Name"
-                required=""
+                id="parent-name"
+                name="Father / Mother name"
                 type="text"
-                name="name"
+                autocomplete="off"
+                maxlength="120"
               />
             </div>
             <div>
-              <label for="vol-email">Email Address</label>
+              <label for="date-of-birth" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                Date of birth <span class="font-normal text-on-surface-variant">(optional)</span>
+              </label>
               <input
                 class="input-minimal w-full font-sans text-body-md text-on-surface"
-                id="vol-email"
-                placeholder="Email Address"
-                required=""
-                type="email"
-                name="email"
+                id="date-of-birth"
+                name="Date of birth"
+                type="date"
+                autocomplete="bday"
+                aria-describedby="dob-help"
               />
+              <p id="dob-help" class="font-sans text-sm text-on-surface-variant mt-1">
+                Applicants must be at least 16 years old. If you leave this
+                blank, confirm your age in the declaration below.
+              </p>
+            </div>
+            <div>
+              <label for="gender" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                Gender <span class="font-normal text-on-surface-variant">(optional)</span>
+              </label>
+              <select
+                class="input-minimal w-full font-sans text-body-md text-on-surface"
+                id="gender"
+                name="Gender"
+              >
+                <option value="">Choose if you would like to share</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="occupation" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                Occupation / Profession <span class="font-normal text-on-surface-variant">(optional)</span>
+              </label>
+              <input
+                class="input-minimal w-full font-sans text-body-md text-on-surface"
+                id="occupation"
+                name="Occupation / Profession"
+                type="text"
+                autocomplete="organization-title"
+                maxlength="120"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="address" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                Address <span class="font-normal text-on-surface-variant">(optional)</span>
+              </label>
+              <textarea
+                class="input-minimal w-full font-sans text-body-md text-on-surface resize-y"
+                id="address"
+                name="Address"
+                rows="3"
+                autocomplete="street-address"
+                maxlength="500"
+              ></textarea>
+            </div>
+            <div>
+              <label for="city" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                City <span class="font-normal text-on-surface-variant">(optional)</span>
+              </label>
+              <input
+                class="input-minimal w-full font-sans text-body-md text-on-surface"
+                id="city"
+                name="City"
+                type="text"
+                autocomplete="address-level2"
+                maxlength="100"
+              />
+            </div>
+            <div>
+              <label for="state" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                State <span class="font-normal text-on-surface-variant">(optional)</span>
+              </label>
+              <input
+                class="input-minimal w-full font-sans text-body-md text-on-surface"
+                id="state"
+                name="State"
+                type="text"
+                autocomplete="address-level1"
+                maxlength="100"
+              />
+            </div>
+            <div>
+              <label for="pin-code" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                PIN code <span class="font-normal text-on-surface-variant">(optional)</span>
+              </label>
+              <input
+                class="input-minimal w-full font-sans text-body-md text-on-surface"
+                id="pin-code"
+                name="PIN code"
+                type="text"
+                autocomplete="postal-code"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                aria-describedby="pin-help"
+              />
+              <p id="pin-help" class="font-sans text-sm text-on-surface-variant mt-1">
+                Enter a 6-digit Indian PIN code, if applicable.
+              </p>
             </div>
           </div>
-          <div>
-            <p
-              class="font-sans text-label-caps font-semibold uppercase tracking-wider text-on-surface-variant mb-4"
-            >
-              Areas of Interest
-            </p>
+        </details>
+
+        <details class="border-t border-outline-variant/60 pt-6 group">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 font-display text-title-sm font-semibold text-on-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tertiary">
+            <span>3. Interests, skills and experience</span>
+            <span class="text-sm font-normal text-on-surface-variant group-open:hidden">Show fields</span>
+            <span class="text-sm font-normal text-on-surface-variant hidden group-open:inline">Hide fields</span>
+          </summary>
+          <p class="font-sans text-body-md text-on-surface-variant mt-3 mb-5">
+            These details are optional. Select any areas that interest you.
+          </p>
+
+          <fieldset class="space-y-3">
+            <legend class="font-sans text-body-md font-semibold text-on-surface">
+              Areas of interest <span class="font-normal text-on-surface-variant">(select any)</span>
+            </legend>
             <div class="flex flex-wrap gap-3">
               <div>
-                <input
-                  class="hidden tag-checkbox"
-                  id="tag-field"
-                  type="checkbox"
-                  name="Interests"
-                  value="Fieldwork"
-                />
-                <label
-                  class="cursor-pointer border border-outline text-on-surface-variant px-4 py-2 rounded-full font-sans text-body-md transition-colors hover:bg-surface-container"
-                  for="tag-field">Fieldwork</label
-                >
+                <input class="sr-only tag-checkbox" id="interest-teaching" type="checkbox" name="Interests" value="Teaching / Education" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-teaching">Teaching / Education</label>
               </div>
               <div>
-                <input
-                  class="hidden tag-checkbox"
-                  id="tag-teach"
-                  type="checkbox"
-                  name="Interests"
-                  value="Teaching"
-                />
-                <label
-                  class="cursor-pointer border border-outline text-on-surface-variant px-4 py-2 rounded-full font-sans text-body-md transition-colors hover:bg-surface-container"
-                  for="tag-teach">Teaching</label
-                >
+                <input class="sr-only tag-checkbox" id="interest-health" type="checkbox" name="Interests" value="Health & Awareness" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-health">Health & Awareness</label>
               </div>
               <div>
-                <input
-                  class="hidden tag-checkbox"
-                  id="tag-digital"
-                  type="checkbox"
-                  name="Interests"
-                  value="Digital Support"
-                />
-                <label
-                  class="cursor-pointer border border-outline text-on-surface-variant px-4 py-2 rounded-full font-sans text-body-md transition-colors hover:bg-surface-container"
-                  for="tag-digital">Digital Support</label
-                >
+                <input class="sr-only tag-checkbox" id="interest-women" type="checkbox" name="Interests" value="Women Empowerment" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-women">Women Empowerment</label>
               </div>
               <div>
-                <input
-                  class="hidden tag-checkbox"
-                  id="tag-micro"
-                  type="checkbox"
-                  name="Interests"
-                  value="Micro-volunteering"
-                />
-                <label
-                  class="cursor-pointer border border-outline text-on-surface-variant px-4 py-2 rounded-full font-sans text-body-md transition-colors hover:bg-surface-container"
-                  for="tag-micro">Micro-volunteering</label
-                >
+                <input class="sr-only tag-checkbox" id="interest-environment" type="checkbox" name="Interests" value="Environmental" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-environment">Environmental</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-animal" type="checkbox" name="Interests" value="Animal welfare" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-animal">Animal welfare</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-social" type="checkbox" name="Interests" value="Social Work" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-social">Social Work</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-fundraising" type="checkbox" name="Interests" value="Fundraising" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-fundraising">Fundraising</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-events" type="checkbox" name="Interests" value="Event Management" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-events">Event Management</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-digital" type="checkbox" name="Interests" value="Digital Support (Marketing / Social Media / etc)" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-digital">Digital Support (Marketing / Social Media / etc)</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-admin" type="checkbox" name="Interests" value="Administration" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-admin">Administration</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-research" type="checkbox" name="Interests" value="Research and Development" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-research">Research and Development</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-fieldwork" type="checkbox" name="Interests" value="Fieldwork" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-fieldwork">Fieldwork</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-web" type="checkbox" name="Interests" value="Web Development" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-web">Web Development</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-micro" type="checkbox" name="Interests" value="Micro-volunteering" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-micro">Micro-volunteering</label>
+              </div>
+              <div>
+                <input class="sr-only tag-checkbox" id="interest-other-checkbox" type="checkbox" name="Interests" value="Others" aria-controls="other-interest-fields" />
+                <label class="inline-flex items-center cursor-pointer border border-outline px-4 py-2 rounded-full font-sans text-body-md text-on-surface-variant transition-colors hover:bg-surface-container" for="interest-other-checkbox">Others</label>
               </div>
             </div>
-          </div>
-          <div>
+            <div id="other-interest-fields" class="mt-4" hidden>
+              <label for="other-interest" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+                Other area of interest <span aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input-minimal w-full font-sans text-body-md text-on-surface"
+                id="other-interest"
+                name="Other area of interest"
+                type="text"
+                maxlength="160"
+                pattern=".*\S.*"
+                aria-describedby="other-interest-help"
+              />
+              <p id="other-interest-help" class="font-sans text-sm text-on-surface-variant mt-1">
+                Please describe the area you selected.
+              </p>
+            </div>
+          </fieldset>
+
+          <div class="mt-6">
+            <label for="skills-experience" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+              Skills and Experience (if any)
+              <span class="font-normal text-on-surface-variant">(optional)</span>
+            </label>
             <textarea
-              class="input-minimal w-full font-sans text-body-md text-on-surface resize-none"
-              id="vol-message"
-              placeholder="Briefly tell us why you want to join..."
-              rows="3"
-              name="Reason to join"></textarea>
+              class="input-minimal w-full font-sans text-body-md text-on-surface resize-y"
+              id="skills-experience"
+              name="Skills and Experience"
+              rows="4"
+              maxlength="2000"
+            ></textarea>
           </div>
+
+          <div class="mt-6">
+            <label for="vol-message" class="block font-sans text-body-md font-semibold text-on-surface mb-1">
+              Reason to join
+              <span class="font-normal text-on-surface-variant">(optional)</span>
+            </label>
+            <textarea
+              class="input-minimal w-full font-sans text-body-md text-on-surface resize-y"
+              id="vol-message"
+              name="Reason to join"
+              rows="4"
+              maxlength="2000"
+            ></textarea>
+          </div>
+        </details>
+
+        <fieldset class="border-t border-outline-variant/60 pt-6 space-y-4">
+          <legend class="font-display text-title-sm font-semibold text-on-surface">
+            4. Declaration and confirmation
+          </legend>
+          <p class="font-sans text-body-md text-on-surface-variant">
+            Please read and confirm both statements before submitting.
+          </p>
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+            <input
+              class="mt-1 size-4 shrink-0 accent-secondary"
+              type="checkbox"
+              name="Declaration - information is correct"
+              value="Agreed"
+              required
+            />
+            <span>The information provided is true and correct to the best of my knowledge.</span>
+          </label>
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+            <input
+              class="mt-1 size-4 shrink-0 accent-secondary"
+              type="checkbox"
+              name="Declaration - minimum age"
+              value="I confirm that I am at least 16 years old"
+              required
+            />
+            <span>I confirm that I am at least 16 years old.</span>
+          </label>
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+            <input
+              class="mt-1 size-4 shrink-0 accent-secondary"
+              type="checkbox"
+              name="Declaration - parent or guardian permission if under 18"
+              value="I have parent or guardian permission if I am under 18"
+              required
+            />
+            <span>If I am under 18, I confirm that I have permission from a parent or legal guardian to submit this form.</span>
+          </label>
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+            <input
+              class="mt-1 size-4 shrink-0 accent-secondary"
+              type="checkbox"
+              name="Privacy policy acknowledgement and consent"
+              value="Agreed"
+              required
+            />
+            <span>
+              I have read the <a class="text-tertiary underline underline-offset-2 font-semibold" href="/privacy/">Privacy Policy</a>
+              and consent to my application information being processed for
+              volunteer or membership registration as described there.
+            </span>
+          </label>
+          <label class="flex items-start gap-3 font-sans text-body-md text-on-surface">
+            <input
+              class="mt-1 size-4 shrink-0 accent-secondary"
+              type="checkbox"
+              name="Declaration - contribution and code of conduct"
+              value="Agreed"
+              required
+            />
+            <span>I agree to contribute to Vasudhaiva Kulam to the best of my ability and to follow the organisation's values and code of conduct.</span>
+          </label>
+        </fieldset>
+
+        <aside class="rounded-lg border border-outline-variant bg-surface-container-low p-4 space-y-2">
+          <h2 class="font-sans text-body-md font-semibold text-on-surface">
+            Before you submit
+          </h2>
+          <p class="font-sans text-sm text-on-surface-variant">
+            Your application is sent to Formspree, our form-processing provider.
+            Formspree states that its service infrastructure is hosted in the
+            United States. Do not enter Aadhaar numbers, bank details, passwords
+            or other sensitive identifiers in this form or its free-text fields.
+            <a class="text-tertiary underline underline-offset-2 font-semibold" href="/privacy/">Read the Privacy Policy</a>
+            for details about processing, sharing and retention.
+          </p>
+        </aside>
+
+        <div class="space-y-3">
           <button
-            class="bg-secondary text-on-secondary font-display text-title-sm font-semibold px-8 py-3 rounded-lg hover:shadow-lg transition-all w-full md:w-auto"
-            type="submit">Submit Interest</button
+            id="join-submit"
+            class="bg-secondary text-on-secondary font-display text-title-sm font-semibold px-8 py-3 rounded-lg hover:shadow-lg transition-shadow w-full sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tertiary disabled:opacity-60 disabled:cursor-wait"
+            type="submit"
+            disabled
           >
-        </form>
-      </section>
-    </div>
+            Submit application
+          </button>
+          <p id="form-status" class="font-sans text-body-md text-on-surface-variant" role="status" aria-live="polite" aria-atomic="true"></p>
+          <noscript>
+            <p class="font-sans text-sm text-error">
+              JavaScript is needed for the form's contact and age validation and
+              submission feedback. Please enable JavaScript or use the details
+              on our <a class="underline" href="/contact/">Contact page</a>.
+            </p>
+          </noscript>
+        </div>
+
+        <div class="sr-only" aria-hidden="true">
+          <label for="website">Leave this field blank</label>
+          <input
+            id="website"
+            type="text"
+            name="_gotcha"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+      </form>
+    </section>
   </main>
+
+  <script>
+    const form = document.getElementById("join-form");
+
+    if (form instanceof HTMLFormElement) {
+      const emailInput = document.getElementById("vol-email");
+      const phoneInput = document.getElementById("vol-phone");
+      const contactError = document.getElementById("contact-error");
+      const dateOfBirthInput = document.getElementById("date-of-birth");
+      const otherCheckbox = document.getElementById("interest-other-checkbox");
+      const otherFields = document.getElementById("other-interest-fields");
+      const otherInput = document.getElementById("other-interest");
+      const statusMessage = document.getElementById("form-status");
+      const submitButton = document.getElementById("join-submit");
+
+      if (
+        emailInput instanceof HTMLInputElement &&
+        phoneInput instanceof HTMLInputElement &&
+        contactError instanceof HTMLElement &&
+        dateOfBirthInput instanceof HTMLInputElement &&
+        otherCheckbox instanceof HTMLInputElement &&
+        otherFields instanceof HTMLElement &&
+        otherInput instanceof HTMLInputElement &&
+        statusMessage instanceof HTMLElement &&
+        submitButton instanceof HTMLButtonElement
+      ) {
+        const updateContactValidity = (showError = true) => {
+          const hasContact = Boolean(
+            emailInput.value.trim() || phoneInput.value.trim(),
+          );
+          const message =
+            !hasContact && showError
+              ? "Enter either a phone number or an email address."
+              : "";
+
+          emailInput.setCustomValidity(message);
+          phoneInput.setCustomValidity(message);
+          contactError.textContent = message;
+
+          if (hasContact || !showError) {
+            emailInput.removeAttribute("aria-invalid");
+            phoneInput.removeAttribute("aria-invalid");
+          } else {
+            emailInput.setAttribute("aria-invalid", "true");
+            phoneInput.setAttribute("aria-invalid", "true");
+          }
+
+          return hasContact;
+        };
+
+        const ageLimit = new Date();
+        ageLimit.setFullYear(ageLimit.getFullYear() - 16);
+        const dateForInput = [
+          ageLimit.getFullYear(),
+          String(ageLimit.getMonth() + 1).padStart(2, "0"),
+          String(ageLimit.getDate()).padStart(2, "0"),
+        ].join("-");
+        dateOfBirthInput.max = dateForInput;
+
+        const updateAgeValidity = () => {
+          if (!dateOfBirthInput.value) {
+            dateOfBirthInput.setCustomValidity("");
+            dateOfBirthInput.removeAttribute("aria-invalid");
+            return true;
+          }
+
+          const selectedDate = new Date(
+            dateOfBirthInput.value + "T00:00:00",
+          );
+          const isTooYoung =
+            Number.isNaN(selectedDate.getTime()) || selectedDate > ageLimit;
+          const message = isTooYoung
+            ? "Applicants must be at least 16 years old."
+            : "";
+
+          dateOfBirthInput.setCustomValidity(message);
+          if (isTooYoung) {
+            dateOfBirthInput.setAttribute("aria-invalid", "true");
+          } else {
+            dateOfBirthInput.removeAttribute("aria-invalid");
+          }
+
+          return !isTooYoung;
+        };
+
+        const updateOtherInterest = () => {
+          const isSelected = otherCheckbox.checked;
+          otherFields.hidden = !isSelected;
+          otherInput.required = isSelected;
+
+          if (!isSelected) {
+            otherInput.value = "";
+            otherInput.setCustomValidity("");
+            otherInput.removeAttribute("aria-invalid");
+          } else {
+            const isBlank = !otherInput.value.trim();
+            otherInput.setCustomValidity(
+              isBlank ? "Please describe your other area of interest." : "",
+            );
+            if (isBlank) {
+              otherInput.setAttribute("aria-invalid", "true");
+            } else {
+              otherInput.removeAttribute("aria-invalid");
+            }
+          }
+        };
+
+        emailInput.addEventListener("input", () => updateContactValidity());
+        phoneInput.addEventListener("input", () => updateContactValidity());
+        dateOfBirthInput.addEventListener("change", updateAgeValidity);
+        otherCheckbox.addEventListener("change", updateOtherInterest);
+        otherInput.addEventListener("input", updateOtherInterest);
+
+        updateContactValidity(false);
+        updateOtherInterest();
+        submitButton.disabled = false;
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          statusMessage.textContent = "";
+
+          const hasContact = updateContactValidity();
+          updateAgeValidity();
+          updateOtherInterest();
+
+          if (!updateAgeValidity() || (otherCheckbox.checked && !otherInput.value.trim())) {
+            const invalidDetails = (!updateAgeValidity()
+              ? dateOfBirthInput
+              : otherInput
+            ).closest("details");
+            if (invalidDetails instanceof HTMLDetailsElement) {
+              invalidDetails.open = true;
+            }
+          }
+
+          if (!form.reportValidity()) {
+            return;
+          }
+
+          submitButton.disabled = true;
+          submitButton.textContent = "Submitting…";
+          statusMessage.textContent = "Submitting your application…";
+
+          try {
+            const response = await fetch(form.action, {
+              method: "POST",
+              body: new FormData(form),
+              headers: {
+                Accept: "application/json",
+              },
+            });
+            const result = await response.json().catch(() => null);
+
+            if (!response.ok || !result || result.ok !== true) {
+              throw new Error("The form service did not accept the submission.");
+            }
+
+            form.reset();
+            updateContactValidity(false);
+            updateOtherInterest();
+            updateAgeValidity();
+            statusMessage.textContent =
+              "Thank you. Your application has been submitted successfully.";
+          } catch {
+            statusMessage.textContent =
+              "We could not submit your application. Please try again, or contact us using the Contact page.";
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit application";
+          }
+        });
+      }
+    }
+  </script>
 </BaseLayout>
