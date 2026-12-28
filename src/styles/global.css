@@ -122,7 +122,7 @@
   &:checked + label {
     background-color: var(--color-primary-container);
     color: var(--color-on-primary-container);
-    border-color: var(--color-primary-container);
+    border-color: var(--color-primary);
   }
 
   &:checked + label::before {
